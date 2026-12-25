@@ -79,8 +79,8 @@ There is a menu screen that allows selecting the dishes based on the allergic
 
 * Tests run in browser: `tests/index.html`.
 * Table-driven cases, iterate array of inputs/outputs.
-* Use black-box integration tests for public APIs and DOM behavior.
-* Use focused unit tests for complex internal logic when useful.
+* Add or update a browser or API test when a change alters behavior at that boundary.
+* Use fast unit tests of expected business behavior as the routine suite.
 * Provide `assertEqual`, `assertDeepEqual`, `assertThrows` in `tests/assert.js`.
 
 ### 7. Documentation
@@ -144,7 +144,7 @@ Keep the wheel, audio, and UI behavior under their public APIs.
 
 I004 provides Docker-based local startup and validation commands.
 Use `make up` and `make down` for the local game.
-Use `make test` for focused browser validation and `make ci` for final validation.
+Use `make test` for focused browser validation. Run `make ci` only as the mandatory full CI authority in `.mprlab/POLICY.md` allows.
 P001 records the remaining mobile packaging decisions.
 I001 records the migration to real game integration coverage.
 
@@ -155,7 +155,10 @@ Root `AGENTS.md` is the agent entrypoint. Shared rules live under `.mprlab/`.
 
 Read `.mprlab/POLICY.md` for every task.
 Read the following files only when their condition applies.
-Read each selected guide in full before its first applicable action.
+Open each selected guide and read its full contents before acting. If the output is truncated, read the remaining chunks.
+Follow required references at every depth, including Markdown links and named files in prose or tables. Apply the conditions in each document. A scoped reference selects the named section or record.
+Resolve relative links from the document that contains them and explicit repository paths from the repository root. Reuse content already read in this context, including when a link leads back to it.
+Before the dependent action, apply the requirements you found. If a required reference is unavailable, identify it and the affected action, and continue independent work.
 
 - Before edits: `.mprlab/PLANNING.md`.
 - Before editing repository technical prose: `.mprlab/AGENTS.DOCS.md` and `.mprlab/TERMINOLOGY.md`.
