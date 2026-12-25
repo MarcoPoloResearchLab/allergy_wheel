@@ -161,6 +161,10 @@ verify-store-pages: build-test-image
 verify-feedback: build-test-image
 	docker run --rm --init --shm-size=1g "$(TEST_IMAGE)" node scripts/verify-feedback.mjs
 
+.PHONY: validate
+validate:
+	@"$(FWD_EXECUTABLE)" app-validate --app-root "$(CURDIR)" </dev/null
+
 release publish deploy:
 	@CI=1 "$(FWD_EXECUTABLE)" "$@" --app-root "$(REPOSITORY_DIRECTORY)" </dev/null
 

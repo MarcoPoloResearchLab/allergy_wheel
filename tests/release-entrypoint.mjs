@@ -114,11 +114,7 @@ ${names.map(name => `    - id: ${name.toLowerCase().replaceAll('_', '-')}\n     
       enabled: false
     defaults:
       timeouts:
-        startup: 30s
-        completion: 1m
-        readiness: 30s
         request: 30s
-        shutdown: 30s
 `);
         const runner = join(root, 'run.mjs');
         await writeFile(runner, `
