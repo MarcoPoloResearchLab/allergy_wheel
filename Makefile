@@ -94,9 +94,7 @@ mobile-package: build-test-image
 
 .PHONY: mobile-update-dependencies
 mobile-update-dependencies: build-dependency-image
-	docker run --rm --init --env CI=1 --volume "$(REPOSITORY_DIRECTORY):/workspace" --workdir /workspace/mobile "$(DEPENDENCY_IMAGE)" npm install --package-lock-only --ignore-scripts
-	docker run --rm --init --env CI=1 --volume "$(REPOSITORY_DIRECTORY):/workspace" --workdir /workspace/mobile "$(DEPENDENCY_IMAGE)" npm ci
-	docker run --rm --init --env CI=1 --volume "$(REPOSITORY_DIRECTORY):/workspace" --workdir /workspace/mobile --env EXPO_NO_DOTENV=1 --env EXPO_NO_TELEMETRY=1 "$(DEPENDENCY_IMAGE)" ./node_modules/.bin/expo install --fix
+	docker run --rm --init --env CI=1 --volume "$(REPOSITORY_DIRECTORY):/workspace" --workdir /workspace/mobile --env EXPO_NO_DOTENV=1 --env EXPO_NO_TELEMETRY=1 "$(DEPENDENCY_IMAGE)" bash scripts/update-dependencies.sh
 
 mobile-check: build-test-image
 	docker run --rm --init --workdir /workspace/mobile --env CI=1 "$(TEST_IMAGE)" npm run check:expo
