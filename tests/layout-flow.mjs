@@ -90,6 +90,52 @@ async function assertSelectionFits(page) {
     assert.ok(Math.max(...layout.headerControlHeights) - Math.min(...layout.headerControlHeights) <= 1, 'Header action buttons must have equal heights.');
 }
 
+/** Verify the published store links fit the selection screen as separate touch targets. */
+async function assertStoreLinksFit(page) {
+    const links = await page.locator('#mobile-installation a').evaluateAll((elements) => {
+        const cardBottom = document.querySelector('#screen-allergy .card').getBoundingClientRect().bottom;
+        return elements.map((element) => {
+            const { left, right, top, bottom, height } = element.getBoundingClientRect();
+            return { left, right, height, contained: left >= 0 && right <= innerWidth && top >= cardBottom && bottom <= innerHeight
+                && element.scrollWidth <= element.clientWidth };
+        });
+    });
+    assert.equal(links.length, 2, 'Both store links must be available.');
+    assert.ok(links.every((link) => link.contained), `Store links must fit below the selection card (${JSON.stringify(links)}).`);
+    assert.ok(links.every((link) => link.height >= 44), 'Store links must support touch input.');
+    assert.ok(links[0].right <= links[1].left, 'Store links must not overlap.');
+}
+
+/** Verify that every catalog dish name fits a wheel segment with the font in use. */
+async function assertDishNamesFitWheel(page) {
+    const unfitted = await page.evaluate(async () => {
+        const { fitSegmentLabel } = await import('/js/utils/wheelLabels.js');
+        const dishes = await (await fetch('/data/dishes.json')).json();
+        const context = document.createElement('canvas').getContext('2d');
+        context.font = '100px "Fredoka One", sans-serif';
+        const measureText = (text, fontPx) => context.measureText(text).width * fontPx / 100;
+        return dishes.map(({ name }) => name).filter((name) => {
+            try {
+                fitSegmentLabel({ text: name, radius: 157, segmentAngle: Math.PI / 4, measureText });
+                return false;
+            } catch {
+                return true;
+            }
+        });
+    });
+    assert.deepEqual(unfitted, [], 'Every dish name must fit its wheel segment.');
+}
+
+/** Verify that the Stop button covers only the wheel hub, inside the food icons. */
+async function assertStopCoversHubOnly(page) {
+    const { diameter, wheel } = await page.locator('#wheel-control').evaluate((control) => ({
+        diameter: control.getBoundingClientRect().width,
+        wheel: document.querySelector('#wheel').getBoundingClientRect().width
+    }));
+    assert.ok(diameter >= 44, 'Stop must support touch input.');
+    assert.ok(diameter <= Math.max(wheel * 0.3, 56), `Stop must not cover dish names (${diameter}/${wheel}).`);
+}
+
 /** Verify the selection reminder grows rightward after a blocked start. */
 async function assertSelectionReminderFits(page, screenshotPath) {
     const title = page.locator('#allergy-title');
@@ -151,7 +197,7 @@ async function assertHeartGoalFits(page) {
 }
 
 const contentTypes = Object.freeze({
-    html: 'text/html', js: 'text/javascript', css: 'text/css',
+    html: 'text/html', png: 'image/png', js: 'text/javascript', css: 'text/css',
     json: 'application/json', svg: 'image/svg+xml'
 });
 
@@ -184,6 +230,10 @@ for (const engine of [chromium, webkit]) {
                     await page.clock.install();
                     await page.goto(surface === 'mobile' ? MobileLocation.GAME : websiteUrl);
                     await page.locator('#loading[hidden]').waitFor({ state: 'attached' });
+                    if (surface === 'browser') {
+                        await page.locator('#mobile-installation img').first().waitFor();
+                        await page.locator('#mobile-installation img').evaluateAll((badges) => Promise.all(badges.map((badge) => badge.decode())));
+                    }
                     await page.evaluate(() => document.fonts.ready);
                     if (fontMode === 'fredoka') {
                         assert.equal(await page.evaluate(async () => (await document.fonts.load('16px "Fredoka One"')).length > 0), true, 'The display font must load in font scenarios.');
@@ -192,6 +242,7 @@ for (const engine of [chromium, webkit]) {
                     assert.ok(header && header.height <= 172, `${surface} ${viewport.width}: header must leave room for the game (actual ${header?.height}).`);
                     await page.screenshot({ animations: 'disabled', path: `${screenshotDirectory}/${engine.name()}-${surface}-${viewport.width}-${fontMode}-selection.png`, fullPage: true });
                     await assertSelectionFits(page);
+                    if (surface === 'browser') await assertStoreLinksFit(page);
                     await assertSelectionReminderFits(page, viewport.width === 375 && fontMode === 'fredoka'
                         ? `${screenshotDirectory}/${engine.name()}-${surface}-reminder.png` : undefined);
                     await page.locator('input[value="italian_sausage"]').check();
@@ -202,6 +253,8 @@ for (const engine of [chromium, webkit]) {
                     await page.locator('#mute').click();
                     await page.locator('#start').click();
                     await assertWheelFits(page);
+                    await assertStopCoversHubOnly(page);
+                    if (surface === 'browser') await assertDishNamesFitWheel(page);
                     await assertHeartGoalFits(page);
                     await page.locator('#wheel-continue').click();
                     await page.locator('#reveal[aria-hidden="false"]').waitFor();
@@ -233,6 +286,9 @@ for (const engine of [chromium, webkit]) {
                     assert.equal(resultLayout.cuisineIsSmaller, true, 'The cuisine text must stay smaller than the dish title.');
                     assert.equal(resultLayout.fits, true, 'The result dialog must fit inside the viewport.');
                     assert.equal(resultLayout.scrollFits, true, 'Result content must wrap within the dialog.');
+                    if (gameViewport.width >= 768 && gameViewport.height >= 700) {
+                        assert.equal(resultLayout.width, 680, 'Tablets and desktops must show the large result card.');
+                    }
                     await page.locator('#again').scrollIntoViewIfNeeded();
                     await page.screenshot({ path: `${screenshotDirectory}/${engine.name()}-${surface}-${viewport.width}-${fontMode}-result.png` });
                     await page.locator('#again').click();
