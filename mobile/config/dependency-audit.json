@@ -1,7 +1,7 @@
 {
   "schema": "allergy-wheel.dependency-audit.v1",
-  "reviewed_at": "2026-11-19",
-  "review_after": "2026-12-03",
+  "reviewed_at": "2026-12-25",
+  "review_after": "2027-01-08",
   "remediations": [
     {
       "advisory": "GHSA-gcqx-w48m-w2h4",

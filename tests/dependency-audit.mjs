@@ -5,6 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile, cp, symlink, readdir, rm } from 'n
 import { createServer } from 'node:http';
 import path from 'node:path';
 import os from 'node:os';
+import { FORGE_VERSION } from '../mobile/scripts/dependency-security-probes.mjs';
 
 const source = path.resolve('mobile');
 const fixture = await mkdtemp(path.join(os.tmpdir(), 'allergy-audit-'));
@@ -28,7 +29,7 @@ const server = createServer(async (request, response) => {
         }]]))));
     }
     const name = decodeURIComponent(request.url?.slice(1) ?? '');
-    const version = name === 'expo' ? '57.0.32' : name === 'deepmerge' ? '4.3.1' : '1.4.3';
+    const version = name === 'expo' ? '57.0.32' : name === 'deepmerge' ? '4.3.1' : FORGE_VERSION;
     response.end(JSON.stringify({ name, 'dist-tags': { latest: version }, versions: { [version]: { name, version } } }));
 });
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
@@ -155,7 +156,7 @@ try {
     const linkedLocation = 'node_modules/linked-parent/node_modules/node-forge';
     const linkedLockPath = path.join(fixture, 'package-lock.json');
     const originalLock = await readFile(linkedLockPath, 'utf8');
-    const linkedLock = JSON.parse(originalLock); linkedLock.packages[linkedLocation] = { version: '1.4.3' };
+    const linkedLock = JSON.parse(originalLock); linkedLock.packages[linkedLocation] = { version: FORGE_VERSION };
     await writeFile(linkedLockPath, JSON.stringify(linkedLock));
     await run('selected copy below linked parent is qualified', true);
     await writeFile(path.join(linkedCopy, 'lib/index.js'), 'module.exports = {};\n');
@@ -174,7 +175,7 @@ try {
     await run('unselected installed copy', false, /installed copies differ/);
     const lockPath = path.join(fixture, 'package-lock.json');
     const lock = JSON.parse(await readFile(lockPath, 'utf8'));
-    lock.packages[nestedLocation] = { version: '1.4.3' }; await writeFile(lockPath, JSON.stringify(lock));
+    lock.packages[nestedLocation] = { version: FORGE_VERSION }; await writeFile(lockPath, JSON.stringify(lock));
     await run('selected nested copy', true);
     const nestedMetadata = path.join(nested, 'package.json');
     await writeFile(nestedMetadata, JSON.stringify({ ...JSON.parse(metadata), main: '../../../node-forge/lib/index.js' }));
