@@ -49,7 +49,7 @@ Keep the Playwright image version and package lock version in agreement when upd
 
 The `scripts/run-browser-tests.mjs` helper starts a static server and loads `tests/index.html` in headless Chromium.
 The helper reports a failure if a suite contains a failed test.
-The `Browser Tests` GitHub Actions workflow runs `make ci` for pushes to `master` and for pull requests.
+The `Unit tests` GitHub Actions workflow runs `make test` for every pull request and every push to `master`.
 
 The runner also opens the real game page with its actual components and catalogs.
 It verifies selection, manual and automatic stop, results, restart, mute, and menu navigation.
