@@ -139,11 +139,12 @@ export function preparationFacts(mobile) {
   assert.match(block(block(android, 'buildTypes'), 'release'), /signingConfig\s+signingConfigs\.release/, 'native release signing selection differs');
   for (const name of ['android/gradlew', 'android/settings.gradle', 'android/build.gradle', 'android/gradle.properties', 'android/gradle/wrapper/gradle-wrapper.jar', 'android/app/src/main/AndroidManifest.xml', 'ios/Podfile', 'index.js']) required(mobile, name);
   const gradle = text(mobile, 'android/gradle/wrapper/gradle-wrapper.properties').match(/gradle-([\d.]+)-(?:bin|all)\.zip/)?.[1];
+  const java = text(mobile, 'android/gradle/gradle-daemon-jvm.properties').match(/^toolchainVersion=(\d+)$/m)?.[1];
   const cocoaPods = podLock.match(/^COCOAPODS:\s*(\S+)/m)?.[1];
-  assert.ok(gradle && cocoaPods, 'native toolchain versions missing');
+  assert.ok(gradle && java && cocoaPods, 'native toolchain versions missing');
   return { schema_version: 2, status: 'prepared',
     application: { name: config.name, iosIdentifier: config.ios.bundleIdentifier, androidIdentifier: config.android.package, version: config.version, entryFile: metadata.main },
-    dependencies, toolchain: { gradle, cocoaPods }, nativeCommands: { expoPrebuild: 'completed', cocoaPods: 'completed' } };
+    dependencies, toolchain: { gradle, java, cocoaPods }, nativeCommands: { expoPrebuild: 'completed', cocoaPods: 'completed' } };
 }
 
 /** @param {string} mobile */
