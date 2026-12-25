@@ -53,6 +53,8 @@ PWA installation and website APK downloads are outside the selected delivery pat
 | `js/core/app.js` | Connect the game, wheel, state, audio, UI, and native lifecycle adapter |
 | `js/core/game.js` | Control rounds through supplied component APIs |
 | `js/core/wheel.js` | Render and stop the wheel |
+| `js/utils/wheelLabels.js` | Fit dish names inside wheel segments |
+| `js/ui/allergicReaction.js` | Draw the allergic reaction over a character |
 | `js/utils/audio.js` | Load local sounds and control the shared audio context |
 | `js/core/stores.js` | Validate store destinations and order available links |
 | `js/ui/storeLinks.js` | Render installation links and the mobile privacy link |
@@ -252,9 +254,8 @@ Required screenshots and corrected descriptions are saved. Signed AAB and IPA ar
 B046 corrected native store metadata. B047 corrected the feedback verification command.
 B005 passed live feedback verification in Chromium and WebKit on October 1, 2026, without feedback submission.
 
-F002 remains open until verified store destinations are available.
-Both entries in `data/mobile-stores.json` remain `null`.
-The website hides the installation section in that state.
+On December 25, 2026, both public store listings were verified and recorded in `data/mobile-stores.json`.
+F002 remains open until the website is published with these links and its installation paths are verified.
 A verified destination enables only its own link.
 OS detection changes the order and preserves the other available link.
 
