@@ -28,7 +28,7 @@ const server = createServer(async (request, response) => {
         }] }));
     }
     const name = decodeURIComponent(request.url?.slice(1) ?? '');
-    const version = name === 'expo' ? '57.0.32' : name === 'deepmerge' ? '4.3.1' : FORGE_VERSION;
+    const version = name === 'expo' ? '58.1.5' : name === 'deepmerge' ? '4.3.1' : FORGE_VERSION;
     response.end(JSON.stringify({ name, 'dist-tags': { latest: version }, versions: { [version]: { name, version } } }));
 });
 await new Promise((done) => server.listen(0, '127.0.0.1', done));

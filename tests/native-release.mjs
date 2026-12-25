@@ -26,8 +26,10 @@ try {
     const plist = await readFile(join(prepared, 'ios/AllergyWheel/Info.plist'), 'utf8');
     const xcode = await readFile(join(prepared, 'ios/AllergyWheel.xcodeproj/project.pbxproj'), 'utf8');
     const appDelegate = await readFile(join(prepared, 'ios/AllergyWheel/AppDelegate.swift'), 'utf8');
+    const sceneDelegate = await readFile(join(prepared, 'ios/AllergyWheel/SceneDelegate.swift'), 'utf8');
     assert.match(plist, /<key>UIApplicationSceneManifest<\/key>/, 'Generated iOS application must adopt the scene lifecycle.');
-    assert.match(plist, /<key>UISceneDelegateClassName<\/key>\s*<string>EXExpoAppSceneDelegate<\/string>/);
+    assert.match(plist, /<key>UISceneDelegateClassName<\/key>\s*<string>\$\(PRODUCT_MODULE_NAME\)\.SceneDelegate<\/string>/);
+    assert.match(sceneDelegate, /class SceneDelegate: ExpoAppSceneDelegate/);
     assert.match(appDelegate, /class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider/);
     assert.doesNotMatch(appDelegate, /UIWindow\(frame: UIScreen\.main\.bounds\)|factory\.startReactNative\(/);
     const properties = JSON.parse(await readFile(join(prepared, 'ios/Podfile.properties.json'), 'utf8'));
@@ -58,6 +60,10 @@ require('node:fs').writeFileSync(${JSON.stringify(javaLog)}, JSON.stringify(proc
         const javaArguments = JSON.parse(await readFile(javaLog, 'utf8'));
         assert.deepEqual(javaArguments.slice(javaArguments.indexOf('-jar') + 2), ['-Pkotlin.compiler.execution.strategy=in-process', ...callerArguments], 'Generated launcher must supply one compiler strategy and preserve caller arguments.');
         assert.match(await readFile(join(prepared, 'android/gradle.properties'), 'utf8'), /-XX:MaxMetaspaceSize=1g/);
+        const daemonJvm = await readFile(join(prepared, 'android/gradle/gradle-daemon-jvm.properties'), 'utf8');
+        assert.match(daemonJvm, /^toolchainVersion=\d+$/m, 'Gradle must select its own JDK instead of the host Java version.');
+        assert.doesNotMatch(await readFile(join(prepared, 'android/.gitignore'), 'utf8'), /gradle-daemon-jvm/, 'Git must track the selected JDK for release builds.');
+        assert.match(daemonJvm, /^toolchainUrl\.MAC_OS\.AARCH64=https/m, 'Gradle must be able to download the selected JDK.');
     }
 
 
