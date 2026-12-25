@@ -1,9 +1,9 @@
 PODS:
   - boost (1.84.0)
   - DoubleConversion (1.1.6)
-  - EXConstants (57.0.24):
+  - EXConstants (57.0.25):
     - ExpoModulesCore
-  - Expo (57.0.33):
+  - Expo (57.0.34):
     - boost
     - DoubleConversion
     - ExpoModulesCore
@@ -35,7 +35,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - ExpoAsset (57.0.21):
+  - ExpoAsset (57.0.22):
     - ExpoModulesCore
   - ExpoDomWebView (57.0.1):
     - ExpoModulesCore
@@ -2999,9 +2999,9 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
-  EXConstants: 3c072d540176acea8cf9b3c41730cc0d22a8b258
-  Expo: bfed1dc163fee279f624f1337cc3bd34971c95e7
-  ExpoAsset: a936cb6daa7a1c1f03c9ecc90e2e8feec2c745eb
+  EXConstants: e59c28e02833575201660b07e9d5b1efd49bfc0f
+  Expo: 5e90a0f8d1cf4b3b11e2b8e18d02525780f6caed
+  ExpoAsset: 3850e1c49906b04d12a8db94a20e4e501ec3ee37
   ExpoDomWebView: beaec034e51bd028428b98bb1f2633ab79c6d095
   ExpoFileSystem: 28778f942725170102f7c6cf4dee05a526ddacd0
   ExpoFont: f8198a952ba2ff53c9b393b5269ea435f232cfc3

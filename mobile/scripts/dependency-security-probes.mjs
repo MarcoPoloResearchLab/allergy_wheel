@@ -8,7 +8,7 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 
 
-export const FORGE_VERSION = "1.4.3";
+export const FORGE_VERSION = "1.4.5";
 
 /** Verify one explicitly selected installed package through its real RSA public API. */
 export function verifyInstalledForge(installation) {

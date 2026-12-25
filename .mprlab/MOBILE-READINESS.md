@@ -44,7 +44,7 @@ P001 and F004 retain the owner decisions. P002 preserves the earlier decision hi
 
 The source review inspected Hecate and LoopAware `mobile/package.json` and StillPuzzle `package.json`.
 Each project uses Expo SDK 57 and React Native 0.86.
-The selected dependency lock uses Expo 57.0.33 and React Native 0.86.3.
+The selected dependency lock uses Expo 57.0.34 and React Native 0.86.3.
 The selected adapter uses React Native WebView 13.16.1.
 PWA installation and website APK downloads are outside the selected delivery path.
 
@@ -317,17 +317,19 @@ Preparation keeps the heap, parallel execution, workers, ABI selection, and sign
 
 ## Expo Dependency Qualification
 
-The selected versions are `expo 57.0.33`, `expo-build-properties 57.0.23`, and React Native `0.86.3`.
+The selected versions are `expo 57.0.34`, `expo-build-properties 57.0.24`, and React Native `0.86.3`.
 The Expo override reuses the application SDK range for CLI peer dependencies.
-Fingerprint `0.20.16` no longer depends on Glob. Its scoped override selects `minimatch 11.0.4` for the [Minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).
-The lockfile retains `glob 14.0.3` for the [Glob advisory](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4).
+Fingerprint `0.20.17` does not depend on Glob. Its scoped override selects `minimatch 11.0.13` for the [Minimatch advisory](https://github.com/advisories/GHSA-3924-r96c-gp9w).
+The lockfile selects `glob 14.0.9` for the [Glob advisory](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g).
+It also selects patched `cross-spawn`, `semver`, `terser`, and `ws` versions.
 The lockfile selects `joi 17.13.9` for the [Joi advisory](https://github.com/advisories/GHSA-4528-x5fx-h6hg).
 
-The registry package `node-forge 1.4.3` replaces the local Forge package.
+The registry package `node-forge 1.4.5` replaces the local Forge package.
 It uses the [upstream RSA implementation](https://github.com/digitalbazaar/forge/blob/936b24d939dc7261ee37982576f9cf2b410084ee/lib/rsa.js#L1240-L1254).
 The RSA and Expo certificate checks remain required for every installed Forge copy.
 Any Forge advisory causes the audit to fail.
 Deepmerge retains the local correction and its behavior checks.
+GitHub withdrew the [Deepmerge advisory](https://github.com/advisories/GHSA-gcqx-w48m-w2h4) on November 16, 2026.
 
 `make test-expo-fingerprint` verifies selected versions, native sources, equal hashes for unchanged inputs, and nested ignore rules.
 `make ci` includes this test.

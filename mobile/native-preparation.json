@@ -15,20 +15,20 @@
         "resolved": "4.3.1"
       },
       "expo": {
-        "declared": "~57.0.33",
-        "resolved": "57.0.33"
+        "declared": "~57.0.34",
+        "resolved": "57.0.34"
       },
       "expo-build-properties": {
-        "declared": "~57.0.23",
-        "resolved": "57.0.23"
+        "declared": "~57.0.24",
+        "resolved": "57.0.24"
       },
       "expo-system-ui": {
         "declared": "~57.0.4",
         "resolved": "57.0.4"
       },
       "node-forge": {
-        "declared": "1.4.3",
-        "resolved": "1.4.3"
+        "declared": "1.4.5",
+        "resolved": "1.4.5"
       },
       "react": {
         "declared": "19.2.3",
@@ -66,8 +66,8 @@
       "brace-expansion": "5.0.12",
       "node-forge": "$node-forge",
       "deepmerge": "$deepmerge",
-      "@expo/fingerprint@0.20.16": {
-        "minimatch": "11.0.4"
+      "@expo/fingerprint@0.20.17": {
+        "minimatch": "11.0.13"
       },
       "expo": "$expo"
     }
