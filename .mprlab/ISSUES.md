@@ -11,7 +11,7 @@ Format: `- [ ] [B042] (P1) {I007} Title`
 
 ## BugFixes
 
-- [!] [B061] (P1) Restore the game after mobile WebView process termination
+- [x] [B061] (P1) Restore the game after mobile WebView process termination
   Goal:
   Recover the blank game while the native Feedback entry remains usable.
 
@@ -35,7 +35,6 @@ Format: `- [ ] [B042] (P1) {I007} Title`
   The original screenshot cannot establish why its content process stopped.
   Before the shared-handler extension, `make ci` passed source, browser, layout, menu, Feedback layout, and installed security probes,
   then failed at `test-dependency-audit`: the existing deepmerge review expired on November 12, 2026.
-  `mobile/config/dependency-audit.json` and `mobile/vendor/deepmerge/PROVENANCE.json` retain that expired date.
   The task did not change the dependency review policy. Evidence is in `artifacts/b061/ci.log`.
   The shared-handler regression first failed on the missing Android callback.
   The revised `make test-mobile` passed iOS termination, Android crash, and Android system-kill scenarios,
@@ -47,10 +46,12 @@ Format: `- [ ] [B042] (P1) {I007} Title`
   `make check` passed syntax validation for 115 JavaScript and JSON files and whitespace checks.
   Android termination coverage invokes the real App entry point with controlled native events;
   it does not claim Android emulator process-termination execution.
-  Full CI remains pending until the existing expired dependency review is requalified.
   This source fix requires new native releases to reach installed apps.
 
-  Blocked: requalify the expired deepmerge dependency review and pass final `make ci` before closing B061.
+  On December 25, 2026, registry `deepmerge 4.3.1` replaced the vendored package, and the expiring review was removed.
+  GitHub had withdrawn GHSA-gcqx-w48m-w2h4 on November 16, 2026.
+  `make test-mobile`, `make test-dependency-audit`, and `make mobile-audit` passed on `master` at 4f9ef83.
+  Full CI was not run for this closure. `POLICY.md` does not make it a closure condition.
 
 - [x] [B060] (P2) Add playful audio and navigation icons
   Goal:
