@@ -19,7 +19,7 @@ const fixture = await mkdtemp(join(tmpdir(), 'allergy-expo-fingerprint-'));
 const options = { hashAlgorithm: 'sha256', silent: true };
 
 try {
-    for (const name of ['package.json', 'package-lock.json', 'app.json', 'plugins', 'assets', 'vendor']) {
+    for (const name of ['package.json', 'package-lock.json', 'app.json', 'plugins', 'assets']) {
         await cp(join(mobileRoot, name), join(fixture, name), { recursive: true });
     }
     await symlink(join(mobileRoot, 'node_modules'), join(fixture, 'node_modules'), 'dir');

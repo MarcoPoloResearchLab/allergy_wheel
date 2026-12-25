@@ -327,9 +327,9 @@ The lockfile selects `joi 17.13.9` for the [Joi advisory](https://github.com/adv
 The registry package `node-forge 1.4.5` replaces the local Forge package.
 It uses the [upstream RSA implementation](https://github.com/digitalbazaar/forge/blob/936b24d939dc7261ee37982576f9cf2b410084ee/lib/rsa.js#L1240-L1254).
 The RSA and Expo certificate checks remain required for every installed Forge copy.
-Any Forge advisory causes the audit to fail.
-Deepmerge retains the local correction and its behavior checks.
+The registry package `deepmerge 4.3.1` replaces the local Deepmerge package and its correction.
 GitHub withdrew the [Deepmerge advisory](https://github.com/advisories/GHSA-gcqx-w48m-w2h4) on November 16, 2026.
+Any advisory that `npm audit` reports causes the audit to fail.
 
 `make test-expo-fingerprint` verifies selected versions, native sources, equal hashes for unchanged inputs, and nested ignore rules.
 `make ci` includes this test.
