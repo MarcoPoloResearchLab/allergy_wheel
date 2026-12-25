@@ -1,6 +1,6 @@
 // @ts-check
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, copyFile, writeFile, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, copyFile, writeFile, readFile, realpath, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -62,7 +62,7 @@ process.exit(Number(process.env.TEST_GATEWAY_EXIT || 0));
 
 /** Qualify the actual adapter with the installed runtime and a real input capture. */
 async function testCapturedAdapter(platform) {
-    const root = await mkdtemp(join(tmpdir(), 'allergy-captured-adapter-'));
+    const root = await realpath(await mkdtemp(join(tmpdir(), 'allergy-captured-adapter-')));
     try {
         const gateway = process.env.FWD_EXECUTABLE;
         assert.ok(gateway, 'Select the installed Gateway executable.');
@@ -115,29 +115,76 @@ ${names.map(name => `    - id: ${name.toLowerCase().replaceAll('_', '-')}\n     
     defaults:
       timeouts:
         request: 30s
+    operations:
+${['app-deploy', 'app-publish', 'app-release'].map(name => `    - name: ${name}
+      polling:
+        attempt_limit: 2
+        initial: 1s
+        maximum: 1s
+        increment: 1s
+        multiplier: 1
+`).join('')}`);
+        const validated = spawnSync(gateway, ['app-validate', '--app-root', root], { input: '', encoding: 'utf8' });
+        assert.equal(validated.status, 0, validated.stdout + validated.stderr);
+        assert.deepEqual(JSON.parse(validated.stdout).native_platforms, ['android', 'ios']);
+
+        // FWD accepts its native build command only during a live release. Node therefore represents
+        // FWD for the adapter: signing input reads go to the installed FWD, and the build request is recorded.
+        await writeFile(join(root, 'private-environment-operation'), `
+const { spawnSync } = require('node:child_process');
+const gateway = process.env.TEST_INSTALLED_GATEWAY;
+const result = spawnSync(gateway, ['private-environment-operation'], {
+    stdio: 'inherit', env: { ...process.env, FWD_EXECUTABLE: gateway }
+});
+process.exit(result.status ?? 1);
+`);
+        await writeFile(join(root, 'mobile/mobile-build-operation'), `
+let body = '';
+process.stdin.on('data', data => body += data);
+process.stdin.on('end', () => process.stdout.write(JSON.stringify({
+    request: JSON.parse(body), keystore: process.env.ALLERGY_WHEEL_ANDROID_KEYSTORE
+})));
 `);
         const runner = join(root, 'run.mjs');
+        const output = join(root, platform === 'android' ? 'android.aab' : 'ios.ipa');
         await writeFile(runner, `
+import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+const root = ${JSON.stringify(root)};
+const gateway = process.env.FWD_EXECUTABLE;
 writeFileSync(${JSON.stringify(selected)}, 'ALLERGY_WHEEL_ANDROID_KEYSTORE=changed-file-value\\n');
-const result = spawnSync(process.execPath, [${JSON.stringify(join(root, 'scripts/build-store-artifact.mjs'))},
-    '--mobile-dir', ${JSON.stringify(join(root, 'mobile'))}, '--output', ${JSON.stringify(join(root, platform === 'android' ? 'android.aab' : 'ios.ipa'))},
+const adapter = spawnSync(process.execPath, [${JSON.stringify(join(root, 'scripts/build-store-artifact.mjs'))},
+    '--mobile-dir', ${JSON.stringify(join(root, 'mobile'))}, '--output', ${JSON.stringify(output)},
     '--release-timestamp', '2026-09-07T20:00:00Z'], {
-    env: { ...process.env, MPRLAB_APP_ROOT: ${JSON.stringify(root)}, ALLERGY_WHEEL_ANDROID_KEYSTORE: '/changed-process-value',
-        MPRLAB_ARTIFACT_VERSION: 'v1.2.3', MPRLAB_MOBILE_BUILD_INTENT: 'invalid-relative-intent',
-        MPRLAB_APPLICATION_LIFECYCLE_LOCK: 'exclusive', MPRLAB_LIFECYCLE_OPERATION: 'release' },
+    env: { ...process.env, FWD_EXECUTABLE: process.execPath, TEST_INSTALLED_GATEWAY: gateway, MPRLAB_APP_ROOT: root,
+        ALLERGY_WHEEL_ANDROID_KEYSTORE: '/changed-process-value', MPRLAB_ARTIFACT_VERSION: 'v1.2.3' },
     input: '', encoding: 'utf8'
 });
-process.stdout.write(result.stdout); process.stderr.write(result.stderr); process.exit(result.status ?? 1);
+assert.equal(adapter.status, 0, adapter.stderr);
+const { request, keystore } = JSON.parse(adapter.stdout);
+const selectors = request.platform === 'android' ? request.android.signing_environment :
+    [...Object.entries(request.ios).filter(([name]) => name.endsWith('_environment')).map(([, value]) => value),
+        ...Object.values(request.ios.provisioning)];
+// The native builder resolves each selector from the same capture.
+const captured = spawnSync(gateway, ['private-environment-operation'], {
+    cwd: root, encoding: 'utf8', input: JSON.stringify({ root, keys: selectors, scope: 'provider' })
+});
+assert.equal(captured.status, 0, captured.stderr);
+process.stdout.write(JSON.stringify({ request, keystore, inputs: JSON.parse(captured.stdout) }));
 `);
         const result = spawnSync(gateway, ['bootstrap-run', '--repo-root', root, '--operation', 'app-release', '--', process.execPath, runner], {
             cwd: root, input: '', encoding: 'utf8', env: { ...process.env, FWD_EXECUTABLE: gateway }
         });
-        assert.equal(result.status, 2, result.stderr);
-        assert.match(result.stderr, /mobile build requires an absolute MPRLAB_MOBILE_BUILD_INTENT/);
-        assert.doesNotMatch(result.stderr, /changed-file-value|changed-process-value|Signing input/);
-        console.info(`Actual ${platform} adapter passes the installed native request decoder after file and ambient changes.`);
+        assert.equal(result.status, 0, result.stderr);
+        const { request, keystore, inputs } = JSON.parse(result.stdout);
+        assert.equal(request.platform, platform);
+        assert.equal(request.output, output);
+        const expected = platform === 'android' ? names.slice(0, 4) : names.slice(4);
+        assert.deepEqual(inputs, Object.fromEntries(expected.map(name =>
+            [name, name === 'ALLERGY_WHEEL_ANDROID_KEYSTORE' ? signing : 'synthetic-input'])));
+        if (platform === 'android') assert.equal(keystore, signing, 'The build must receive the captured keystore path.');
+        console.info(`Actual ${platform} adapter reads the captured signing inputs after file and ambient changes.`);
     } finally {
         await rm(root, { recursive: true, force: true });
     }

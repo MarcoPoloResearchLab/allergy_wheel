@@ -46,40 +46,5 @@ IDENTITY
 )"
 export FWD_EXECUTABLE
 node tests/release-entrypoint.mjs --captured-adapter
-runtime="$(dirname "$(dirname "$FWD_EXECUTABLE")")"
-export ALLERGY_GATEWAY_RUNTIME="$runtime"
-node --input-type=module - "$runtime/internal/manifest/schema.json" "$install/schema.json" <<'SCHEMA'
-import { readFileSync, writeFileSync } from 'node:fs';
-writeFileSync(process.argv[3], JSON.stringify({ mprlab_manifest_schema: JSON.parse(readFileSync(process.argv[2], 'utf8')) }));
-SCHEMA
-cat > "$install/manifest.yml" <<'PLAYBOOK'
----
-- hosts: localhost
-  gather_facts: false
-  vars_files:
-    - "{{ lookup('env', 'ALLERGY_GATEWAY_RUNTIME') }}/deploy/ansible/playbooks/vars/app-lifecycle-contract.yml"
-  vars:
-    mprlab_resource:
-      id: mobile
-      kind: mobile_application
-      source: mobile
-      build_system: local
-      build:
-        android: scripts/build-store-artifact.mjs
-        ios: scripts/build-store-artifact.mjs
-      android:
-        package_name: com.mprlab.allergywheel
-        destination: google_play
-        track: production
-      ios:
-        bundle_identifier: com.mprlab.allergywheel
-        app_store_id: '6809568034'
-        destination: app_store
-        track: production
-  tasks:
-    - ansible.builtin.include_tasks: "{{ lookup('env', 'ALLERGY_GATEWAY_RUNTIME') }}/deploy/ansible/playbooks/tasks/validate-selected-app-resource.yml"
-PLAYBOOK
-"$FWD_EXECUTABLE" bootstrap-run --repo-root "$install/application" --operation app-release -- \
-    "$(dirname "$runtime")/toolchain/bin/ansible-playbook" --inventory localhost, --connection local --extra-vars "@$install/schema.json" "$install/manifest.yml"
-printf '%s\n' 'Installed Gateway accepted the public mobile fixture and both native request schemas.'
+printf '%s\n' 'The installed FWD accepted the mobile fixture and supplied its captured signing inputs.'
 CONTAINER

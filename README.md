@@ -83,7 +83,7 @@ The selected toolchain supports Android 7.0 and later, and iOS 16.4 and later.
 | `make test-native-release` | Verify generated release signing, scheme targets, and version inputs in Docker. |
 | `make test-podfile-config` | Verify native property failures and explicit source dependencies through actual CocoaPods. |
 | `make test-release-adapter` | Verify both native Gateway requests and exact retry identities in Docker. |
-| `make test-gateway-contract` | Verify both native requests and captured Android input with an installed published Gateway runtime. |
+| `make test-gateway-contract` | Verify that both native requests select signing inputs that an installed published Gateway runtime captured. |
 | `make mobile-native-check` | Verify the retained game and native source in the current checkout. |
 | `make mobile-audit-build` | Audit all mobile runtime and build dependencies in Docker. |
 | `make test-expo-fingerprint` | Verify native fingerprint sources, stable hashes, and nested ignore rules in Docker. |
@@ -163,7 +163,8 @@ Use the archive for the test container platform.
 The test installs the archive in a temporary directory.
 It uses public bootstrap capture and the physical runtime executable.
 The test changes the selected file and process inputs after capture.
-Both native requests must reach the intent check without a native build.
+Both native requests must select only captured signing inputs.
+The Gateway accepts its native build command only during a release, so the test records the build request.
 
 Use `make release` to build and seal the native IPA and Android bundle.
 Use `make publish` to submit the sealed artifacts to their declared stores.
