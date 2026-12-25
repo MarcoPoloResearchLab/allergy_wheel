@@ -80,7 +80,7 @@ mobile-prepare: build-test-image
 
 .PHONY: mobile-prepare-store
 mobile-prepare-store: mobile-dependencies mobile-prepare mobile-package
-	cd mobile/ios && pod install
+	cd mobile/ios && rm -rf Pods && pod install
 	docker run --rm --init --volume "$(REPOSITORY_DIRECTORY):/workspace" "$(TEST_IMAGE)" node scripts/record-native-preparation.mjs
 	$(MAKE) --no-print-directory test-podfile-config
 
