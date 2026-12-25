@@ -6,15 +6,12 @@ import { readFile, lstat } from 'node:fs/promises';
 // Match the gateway repository contract at the selected manifest boundary.
 const manifest = parse(await readFile('.mprlab/deploy/resources.yml', 'utf8'));
 const declarations = manifest.mprlab_resources;
-const websites = declarations.publications.github_pages.sites;
-assert.equal(websites.length, 1, 'The game must declare one Pages publication.');
-const website = websites[0];
 const targets = declarations.targets.github_pages.sites;
 assert.equal(targets.length, 1, 'The game must declare one Pages target.');
 const target = targets[0];
-assert.equal(target.publication, website.id, 'Pages target must select the website publication.');
+const website = target.snapshot;
 const artifact = declarations.artifacts.web_bundles.find((candidate) => candidate.id === website.artifact);
-assert.ok(artifact, 'Pages publication must select a declared web artifact.');
+assert.ok(artifact, 'Pages snapshot must select a declared web artifact.');
 assert.equal(artifact.format, 'directory');
 assert.match(website.repository, /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*$/, 'Pages repository must use a canonical lowercase owner/repository identifier.');
 assert.equal(website.branch, 'gh-pages');

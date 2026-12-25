@@ -28,11 +28,7 @@ mprlab_resources:
       enabled: false
     defaults:
       timeouts:
-        startup: 30s
-        completion: 1m
-        readiness: 30s
         request: 30s
-        shutdown: 30s
 MANIFEST
 tar -xzf /gateway-runtime.tar.gz -C "$seed"
 "$seed/bin/fwd" install --version "$FWD_TEST_VERSION" \

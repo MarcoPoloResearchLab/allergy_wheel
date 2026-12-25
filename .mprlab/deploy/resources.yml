@@ -1,187 +1,165 @@
----
 mprlab_resources:
-  owner: allergy-wheel
-  release:
-    scheme: semver
-  environment:
-    source: configs/.env.allergy-wheel
-    private_inputs:
-    - id: allergy-wheel-android-keystore
-      variable: ALLERGY_WHEEL_ANDROID_KEYSTORE
-    - id: allergy-wheel-android-key-alias
-      variable: ALLERGY_WHEEL_ANDROID_KEY_ALIAS
-    - id: allergy-wheel-android-key-password
-      variable: ALLERGY_WHEEL_ANDROID_KEY_PASSWORD
-    - id: allergy-wheel-android-store-password
-      variable: ALLERGY_WHEEL_ANDROID_STORE_PASSWORD
-    - id: allergy-wheel-apple-certificate
-      variable: ALLERGY_WHEEL_APPLE_CERTIFICATE
-    - id: allergy-wheel-apple-certificate-password
-      variable: ALLERGY_WHEEL_APPLE_CERTIFICATE_PASSWORD
-    - id: allergy-wheel-apple-identity
-      variable: ALLERGY_WHEEL_APPLE_IDENTITY
-    - id: allergy-wheel-apple-profile
-      variable: ALLERGY_WHEEL_APPLE_PROFILE
-    - id: allergy-wheel-apple-team
-      variable: ALLERGY_WHEEL_APPLE_TEAM
-    - id: app-store-connect-api-issuer-id
-      variable: APP_STORE_CONNECT_API_ISSUER_ID
-    - id: app-store-connect-api-key-id
-      variable: APP_STORE_CONNECT_API_KEY_ID
-    - id: app-store-connect-api-key-path
-      variable: APP_STORE_CONNECT_API_KEY_PATH
-    - id: google-play-service-account-key-path
-      variable: GOOGLE_PLAY_SERVICE_ACCOUNT_KEY_PATH
-    - id: deploy-sudo-password-tutosh
-      variable: DEPLOY_SUDO_PASSWORD_TUTOSH
-  artifacts:
-    web_bundles:
-    - id: website
-      format: directory
-      source:
-        kind: container
-        context: .
-        dockerfile: Dockerfile.pages
-        target: pages
-    mobile:
-    - id: mobile
-      source: mobile
-      build_system: local
-      build:
-        android: scripts/build-store-artifact.mjs
-        ios: scripts/build-store-artifact.mjs
-      android:
-        package_name: com.mprlab.allergywheel
-      ios:
-        bundle_identifier: com.mprlab.allergywheel
-        export_intent: app-store
-  publications:
-    github_pages:
-      sites:
-      - id: website
-        artifact: website
-        repository: marcopoloresearchlab/allergy_wheel
-        branch: gh-pages
-        domain: allergy.mprlab.com
-        marker:
-          path: /.mprlab-release.json
-    app_store_connect:
-      ios:
-      - id: mobile-ios
-        artifact:
-          id: mobile
-          platform: ios
-        app_store_id: '6809568034'
-        destination: app_store
-        track: production
-        app_review:
-          whats_new:
-          - locale: en-US
-            text: Improved recovery when the game view stops unexpectedly.
-    google_play:
-      applications:
-      - id: mobile-android
-        artifact:
-          id: mobile
-          platform: android
-        destination: google_play
-        track: production
+    artifacts:
+        mobile:
+            - android:
+                package_name: com.mprlab.allergywheel
+              build:
+                android: scripts/build-store-artifact.mjs
+                ios: scripts/build-store-artifact.mjs
+              build_system: local
+              id: mobile
+              ios:
+                bundle_identifier: com.mprlab.allergywheel
+                export_intent: app-store
+              source: mobile
+        web_bundles:
+            - format: directory
+              id: website
+              source:
+                context: .
+                dockerfile: Dockerfile.pages
+                kind: container
+                target: pages
+    environment:
+        private_inputs:
+            - id: allergy-wheel-android-keystore
+              variable: ALLERGY_WHEEL_ANDROID_KEYSTORE
+            - id: allergy-wheel-android-key-alias
+              variable: ALLERGY_WHEEL_ANDROID_KEY_ALIAS
+            - id: allergy-wheel-android-key-password
+              variable: ALLERGY_WHEEL_ANDROID_KEY_PASSWORD
+            - id: allergy-wheel-android-store-password
+              variable: ALLERGY_WHEEL_ANDROID_STORE_PASSWORD
+            - id: allergy-wheel-apple-certificate
+              variable: ALLERGY_WHEEL_APPLE_CERTIFICATE
+            - id: allergy-wheel-apple-certificate-password
+              variable: ALLERGY_WHEEL_APPLE_CERTIFICATE_PASSWORD
+            - id: allergy-wheel-apple-identity
+              variable: ALLERGY_WHEEL_APPLE_IDENTITY
+            - id: allergy-wheel-apple-profile
+              variable: ALLERGY_WHEEL_APPLE_PROFILE
+            - id: allergy-wheel-apple-team
+              variable: ALLERGY_WHEEL_APPLE_TEAM
+            - id: app-store-connect-api-issuer-id
+              variable: APP_STORE_CONNECT_API_ISSUER_ID
+            - id: app-store-connect-api-key-id
+              variable: APP_STORE_CONNECT_API_KEY_ID
+            - id: app-store-connect-api-key-path
+              variable: APP_STORE_CONNECT_API_KEY_PATH
+            - id: google-play-service-account-key-path
+              variable: GOOGLE_PLAY_SERVICE_ACCOUNT_KEY_PATH
+            - id: deploy-sudo-password-tutosh
+              variable: DEPLOY_SUDO_PASSWORD_TUTOSH
+        source: configs/.env.allergy-wheel
+    lifecycle:
+        ci:
+            command:
+                - make
+                - ci
+            enabled: true
+        defaults:
+            timeouts:
+                request: 30s
         operations:
-        - name: app_publish.mobile.mutate
-          timeouts:
-            request: 2m
-  targets:
-    access:
-      hosts:
-      - host: tutosh
-        elevation_password:
-          input: deploy-sudo-password-tutosh
-    github_pages:
-      sites:
-      - id: website
-        publication: website
-        url: https://allergy.mprlab.com/
-  lifecycle:
-    ci:
-      enabled: true
-      command:
-      - make
-      - ci
-    defaults:
-      timeouts:
-        startup: 2m
-        completion: 30m
-        readiness: 5m
-        request: 30s
-        shutdown: 30s
-    operations:
-    - name: ci
-      timeouts:
-        completion: 2h
-      polling:
-        initial: 2s
-        maximum: 15s
-        increment: 2s
-        multiplier: 2
-        attempt_limit: 60
-    - name: app-plan-release
-      timeouts:
-        completion: 2m
-      polling:
-        initial: 2s
-        maximum: 15s
-        increment: 2s
-        multiplier: 2
-        attempt_limit: 60
-    - name: app-plan-publish
-      timeouts:
-        completion: 2m
-      polling:
-        initial: 2s
-        maximum: 15s
-        increment: 2s
-        multiplier: 2
-        attempt_limit: 60
-    - name: app-plan-deploy
-      timeouts:
-        completion: 2m
-      polling:
-        initial: 2s
-        maximum: 15s
-        increment: 2s
-        multiplier: 2
-        attempt_limit: 60
-    - name: app-release
-      timeouts:
-        completion: 2h
-      polling:
-        initial: 2s
-        maximum: 15s
-        increment: 2s
-        multiplier: 2
-        attempt_limit: 60
-    - name: app-publish
-      timeouts:
-        completion: 4h
-      polling:
-        initial: 2s
-        maximum: 15s
-        increment: 2s
-        multiplier: 2
-        attempt_limit: 60
-    - name: app-deploy
-      timeouts:
-        completion: 20m
-      polling:
-        initial: 2s
-        maximum: 15s
-        increment: 2s
-        multiplier: 2
-        attempt_limit: 60
-    - name: app_lifecycle.repository_read
-      polling:
-        initial: 2s
-        maximum: 15s
-        increment: 2s
-        multiplier: 2
-        attempt_limit: 60
+            - name: ci
+              polling:
+                attempt_limit: 60
+                increment: 2s
+                initial: 2s
+                maximum: 15s
+                multiplier: 2
+            - name: app-plan-release
+              polling:
+                attempt_limit: 60
+                increment: 2s
+                initial: 2s
+                maximum: 15s
+                multiplier: 2
+            - name: app-plan-publish
+              polling:
+                attempt_limit: 60
+                increment: 2s
+                initial: 2s
+                maximum: 15s
+                multiplier: 2
+            - name: app-plan-deploy
+              polling:
+                attempt_limit: 60
+                increment: 2s
+                initial: 2s
+                maximum: 15s
+                multiplier: 2
+            - name: app-release
+              polling:
+                attempt_limit: 60
+                increment: 2s
+                initial: 2s
+                maximum: 15s
+                multiplier: 2
+            - name: app-publish
+              polling:
+                attempt_limit: 60
+                increment: 2s
+                initial: 2s
+                maximum: 15s
+                multiplier: 2
+            - name: app-deploy
+              polling:
+                attempt_limit: 60
+                increment: 2s
+                initial: 2s
+                maximum: 15s
+                multiplier: 2
+            - name: app_lifecycle.repository_read
+              polling:
+                attempt_limit: 60
+                increment: 2s
+                initial: 2s
+                maximum: 15s
+                multiplier: 2
+    owner: allergy-wheel
+    release:
+        scheme: semver
+    targets:
+        access:
+            hosts:
+                - elevation_password:
+                    input: deploy-sudo-password-tutosh
+                  host: tutosh
+        app_store_connect:
+            ios:
+                - app_review:
+                    whats_new:
+                        - locale: en-US
+                          text: Improved recovery when the game view stops unexpectedly.
+                  app_store_id: "6809568034"
+                  artifact:
+                    id: mobile
+                    platform: ios
+                  destination: app_store
+                  id: mobile-ios
+                  track: production
+        github_pages:
+            sites:
+                - id: website
+                  snapshot:
+                    artifact: website
+                    binding: website
+                    branch: gh-pages
+                    domain: allergy.mprlab.com
+                    marker:
+                        path: /.mprlab-release.json
+                    repository: marcopoloresearchlab/allergy_wheel
+                  url: https://allergy.mprlab.com/
+        google_play:
+            applications:
+                - artifact:
+                    id: mobile
+                    platform: android
+                  destination: google_play
+                  id: mobile-android
+                  operations:
+                    - name: app_publish.mobile.mutate
+                      timeouts:
+                        request: 2m
+                  track: production
