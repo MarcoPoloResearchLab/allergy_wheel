@@ -1,4 +1,7 @@
 // @ts-check
 import { renderPrivacyInformation } from '../ui/privacy.js';
+import { renderStoreCredits } from '../ui/storeLinks.js';
 
-renderPrivacyInformation(document.querySelector('main'));
+const main = document.querySelector('main');
+renderPrivacyInformation(main);
+renderStoreCredits(main);

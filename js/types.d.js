@@ -74,6 +74,14 @@
  */
 
 /**
+ * Dish name arranged inside one wheel segment.
+ *
+ * @typedef {Object} FittedWheelLabel
+ * @property {number} fontPx - Text size in pixels.
+ * @property {{ text: string, radius: number }[]} lines - Lines from the rim inward with their distance from the center.
+ */
+
+/**
  * Label information rendered on individual wheel segments.
  *
  * @typedef {Object} WheelLabelDescriptor
