@@ -1375,7 +1375,7 @@ body[data-screen="wheel"] #reveal[aria-hidden="false"] { display: grid }
     .restart-modal__message { text-align: left; }
 }
 
-.wheel-wrap { position: relative; width: min(100%, calc(100cqh - 112px), 760px); aspect-ratio: 1; display: grid; place-items: center; margin-inline: auto }
+.wheel-wrap { container-type: inline-size; position: relative; width: min(100%, calc(100cqh - 112px), 760px); aspect-ratio: 1; display: grid; place-items: center; margin-inline: auto }
 #wheel {
     box-sizing: border-box;
     width: 100%; height: 100%; background: #fff; border-radius: 50%;
@@ -1453,14 +1453,20 @@ body[data-screen="wheel"] #reveal[aria-hidden="false"] { display: grid }
     display: none;
 }
 
+/* The round Stop button covers only the wheel hub, so it never hides a dish name. */
 #wheel-control[data-wheel-control-mode="stop"],
 #wheel-control.wheel-control--stop-mode {
-    min-width: clamp(200px, 34vmin, 320px);
+    box-sizing: border-box;
+    min-width: 0;
+    width: max(28%, 56px);
+    aspect-ratio: 1;
+    border-radius: 50%;
 }
 
 #wheel-control[data-wheel-control-mode="stop"] .wheel-control__continue,
 #wheel-control.wheel-control--stop-mode .wheel-control__continue {
-    padding-inline: clamp(28px, 5vmin, 44px);
+    padding: 0;
+    font-size: clamp(14px, 6.5cqi, 44px);
 }
 
 .wheel-control__restart:focus-visible {
@@ -1491,7 +1497,16 @@ body[data-screen="wheel"] #reveal[aria-hidden="false"] { display: grid }
 #dish-cuisine { flex: 0 0 auto; box-sizing: border-box; max-width: 45%; overflow-wrap: anywhere; background: #fff0cc; color: #755317; border: 0; padding: 6px 10px; border-radius: 8px; font-size: 12px; }
 #reveal .banner { border: 1px solid #bcdfcc; border-radius: 18px; padding: 14px; gap: 14px; margin-top: 20px; }
 #reveal .banner.bad { border-color: #f2b7bd; }
-#reveal .face { width: 64px; height: 64px; flex: 0 0 64px; }
+#reveal .face { width: 64px; height: 64px; flex: 0 0 64px; overflow: visible; }
+.face--allergic { animation: face-swell 480ms ease-in-out 3; }
+.face--allergic image { filter: saturate(1.3) sepia(.35) hue-rotate(-28deg); }
+.face__cheek { fill: #ff6f87; stroke: #111; stroke-width: 3; }
+.face__shine { fill: #fff; opacity: .75; }
+.face__spot { fill: #e0244f; }
+.face__sweat { fill: #7bdff2; stroke: #111; stroke-width: 3; }
+@keyframes face-swell { 50% { transform: scale(1.12, 1.04); } }
+@media (prefers-reduced-motion: reduce) { .face--allergic { animation: none; } }
+#dish-cuisine:empty { display: none; }
 #result-text { font-size: 18px; line-height: 1.35; }
 #dish-ingredients { gap: 8px; margin-top: 20px; }
 #dish-ingredients .ingredient { max-width: 100%; box-sizing: border-box; padding: 8px 12px; gap: 8px; border: 1px solid #e4dcd2; background: #f7f2eb; color: #443a33; font-size: 14px; line-height: 1.3; }
@@ -1501,6 +1516,21 @@ body[data-screen="wheel"] #reveal[aria-hidden="false"] { display: grid }
 #reveal .actions { margin-top: 24px; padding-top: 0; }
 #reveal .actions .btn { background: #d72a55; width: 100%; min-height: 52px; border-radius: 16px; font-size: 16px; box-shadow: 0 4px 0 #ac2043; }
 
+/* Tablets and desktops have room for a result card that reads from across the table. */
+@media (min-width: 768px) and (min-height: 700px) {
+    .reveal-card { width: min(100%, 680px); padding: 40px; }
+    #dish-title { font-size: 42px; }
+    #dish-cuisine { font-size: 18px; padding: 8px 14px; }
+    #reveal .banner { padding: 22px 32px; gap: 36px; margin-top: 28px; }
+    #reveal .face { width: 120px; height: 120px; flex-basis: 120px; }
+    #result-text { font-size: 28px; }
+    #dish-ingredients { gap: 12px; margin-top: 28px; }
+    #dish-ingredients .ingredient { padding: 12px 18px; font-size: 20px; }
+    #dish-ingredients .emoji-large { font-size: 30px; }
+    #reveal .actions { margin-top: 32px; }
+    #reveal .actions .btn { min-height: 68px; font-size: 24px; }
+}
+
 @media (max-width: 767px) {
     main { padding: 20px 16px; }
     .status { font-size: 14px; margin-top: 0; }
@@ -1509,7 +1539,6 @@ body[data-screen="wheel"] #reveal[aria-hidden="false"] { display: grid }
     .badge .emoji-large { font-size: 22px; }
     #wheel { border-width: 3px; box-shadow: 0 6px 0 #30251a; }
     #wheel-control { min-width: 0; width: 68%; border-width: 2px; box-shadow: 0 3px 0 #30251a; }
-    #wheel-control[data-wheel-control-mode="stop"] { min-width: 0; width: 48%; }
     .wheel-control__continue { padding: 16px; font-size: 18px; }
     .wheel-control__restart { padding: 12px; font-size: 12px; border-left-width: 2px; }
 }
@@ -1518,10 +1547,8 @@ body[data-screen="wheel"] #reveal[aria-hidden="false"] { display: grid }
     #screen-wheel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .wheel-wrap { width: min(100%, 100cqh); }
     #wheel-control { min-width: 0; width: 90%; }
-    #wheel-control[data-wheel-control-mode="stop"] { min-width: 0; width: 70%; }
     .wheel-control__continue { padding: 12px; font-size: 16px; }
     .wheel-control__restart { padding: 10px; font-size: 12px; }
-    #wheel-control[data-wheel-control-mode="stop"] .wheel-control__continue { padding-inline: 12px; }
     .reveal-card { border-radius: 20px; }
 }
 
@@ -1542,12 +1569,25 @@ body[data-screen="wheel"] #reveal[aria-hidden="false"] { display: grid }
 
 /* ---------- Emoji sizing helpers ---------- */
 .emoji-large { font-size: 2em; }
-/* Published mobile destinations share one compact, accessible installation section. */
-#mobile-installation { margin: 1rem auto; padding: 1rem; max-width: 40rem; text-align: center; }
-#mobile-installation h2 { font-size: 1.1rem; }
-#mobile-installation a { display: inline-block; margin: .4rem; padding: .8rem 1rem; border: 2px solid currentColor; border-radius: 1rem; color: #172554; background: #fff; font-weight: bold; }
+/* Published mobile destinations share the footer so the selection screen fits without scrolling. */
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 14px; padding: 1rem; text-align: center; }
+#mobile-installation:not([hidden]) { display: flex; justify-content: center; }
+/* Both badges are 40px tall inside 10px of clear space. The Google artwork includes its own clear space. */
+#mobile-installation a { display: block; height: 60px; }
+#mobile-installation img { display: block; box-sizing: border-box; height: 60px; width: auto; }
+#mobile-installation a[data-platform="ios"] img { padding: 10px; }
+/* The wheel is sized from the free screen height, so the links leave the page during play. */
+body[data-screen="wheel"] #mobile-installation { display: none; }
 
-footer { padding: 1rem; text-align: center; }
+/* The badge clear space already separates the footer from the card and the screen edge. */
+@media (max-height: 800px) {
+    body:not([data-screen="wheel"]) footer { padding-block: 0; }
+}
+
+@media (max-width: 480px) {
+    body:not([data-screen="wheel"]) footer { padding: 4px 8px 8px; }
+    #mobile-installation:not([hidden]) { flex: 1 1 100%; }
+}
 
 #nav-toggle {
     display: inline-flex;
