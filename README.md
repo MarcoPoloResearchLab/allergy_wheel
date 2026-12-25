@@ -181,7 +181,8 @@ The local iOS build used Xcode 27.3 with the iOS simulator SDK that it contains.
 These native prerequisites are separate from Docker-only browser development.
 
 To move to the latest stable Expo SDK, run `make mobile-update-dependencies`, then `make mobile-prepare-store`.
-The update excludes package versions that were published in the last three days.
+The update excludes third-party package versions that were published in the last three days.
+It does not delay the Expo, React Native, and Metro packages, because `make mobile-check` requires the versions that Expo currently selects.
 The Expo SDK selects the React Native, Gradle, Android Gradle Plugin, and Kotlin versions that it supports.
 
 1. Run `make mobile-dependencies`.
