@@ -139,7 +139,9 @@ export function preparationFacts(mobile) {
   assert.match(block(block(android, 'buildTypes'), 'release'), /signingConfig\s+signingConfigs\.release/, 'native release signing selection differs');
   for (const name of ['android/gradlew', 'android/settings.gradle', 'android/build.gradle', 'android/gradle.properties', 'android/gradle/wrapper/gradle-wrapper.jar', 'android/app/src/main/AndroidManifest.xml', 'ios/Podfile', 'index.js']) required(mobile, name);
   const gradle = text(mobile, 'android/gradle/wrapper/gradle-wrapper.properties').match(/gradle-([\d.]+)-(?:bin|all)\.zip/)?.[1];
-  const java = text(mobile, 'android/gradle/gradle-daemon-jvm.properties').match(/^toolchainVersion=(\d+)$/m)?.[1];
+  const daemonJvm = text(mobile, 'android/gradle/gradle-daemon-jvm.properties');
+  assert.equal(daemonJvm, text(mobile, 'scripts/gradle-daemon-jvm.properties'), 'native Gradle JDK selection differs: run make mobile-prepare-store');
+  const java = daemonJvm.match(/^toolchainVersion=(\d+)$/m)?.[1];
   const cocoaPods = podLock.match(/^COCOAPODS:\s*(\S+)/m)?.[1];
   assert.ok(gradle && java && cocoaPods, 'native toolchain versions missing');
   return { schema_version: 2, status: 'prepared',
