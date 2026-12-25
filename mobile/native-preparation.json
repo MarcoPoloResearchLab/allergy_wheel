@@ -45,8 +45,8 @@
     },
     "devDependencies": {
       "@react-native-community/cli": {
-        "declared": "21.1.2",
-        "resolved": "21.1.2"
+        "declared": "20.2.0",
+        "resolved": "20.2.0"
       },
       "@react-native/metro-config": {
         "declared": "0.88.2",
