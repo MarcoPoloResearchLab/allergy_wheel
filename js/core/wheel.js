@@ -4,6 +4,7 @@
 /* global window */
 
 import { BrowserEventName, WheelErrorMessage } from "../constants.js";
+import { WheelLabelGeometry, fitSegmentLabel } from "../utils/wheelLabels.js";
 
 /** @typedef {import("../types.js").WheelLabelDescriptor} WheelLabelDescriptor */
 /** @typedef {import("../types.js").WheelSpinOptions} WheelSpinOptions */
@@ -12,6 +13,7 @@ const DEFAULT_SPIN_DURATION_MS = 30000;
 const DEFAULT_REVOLUTIONS = 4;
 const POINTER_TAP_DURATION_MS = 70;
 const RESIZE_DEBOUNCE_DELAY_MS = 120;
+const MEASUREMENT_FONT_PX = 100;
 
 const segmentPalette = [
     "#FF6B6B","#FFD166","#06D6A0","#4D96FF","#C77DFF","#FF9F1C",
@@ -38,43 +40,7 @@ function computeCssSquareSide(wrapperElement, windowReference) {
     return Math.max(1, Math.min(widthCandidate, heightCandidate));
 }
 
-function wrapLabel(drawingContext, text, maxWidth, fontPx) {
-    drawingContext.font = `${fontPx}px "Fredoka One", sans-serif`;
-    const words = text.split(/\s+/);
-    const lines = [];
-    let line = "";
-    for (const word of words) {
-        const candidate = line ? `${line} ${word}` : word;
-        if (drawingContext.measureText(candidate).width <= maxWidth) {
-            line = candidate;
-        } else {
-            if (line) lines.push(line);
-            line = word;
-        }
-    }
-    if (line) lines.push(line);
-    return lines;
-}
-
-function computeFontPx(drawingContext, labels, maxWidth, maxFontPx, minFontPx) {
-    const textOnly = labels.map((entry) => (typeof entry === "string" ? entry : (entry?.label || "")));
-    for (let size = maxFontPx; size >= minFontPx; size -= 1) {
-        let fits = true;
-        for (const label of textOnly) {
-            const lines = wrapLabel(drawingContext, label, maxWidth, size);
-            for (const line of lines) {
-                if (drawingContext.measureText(line).width > maxWidth) {
-                    fits = false;
-                    break;
-                }
-            }
-            if (!fits) break;
-        }
-        if (fits) return size;
-    }
-    return minFontPx;
-}
-
+const labelFont = (fontPx) => `${fontPx}px "Fredoka One", sans-serif`;
 
 function easeOutCubic(t) {
     const clamped = Math.min(Math.max(t, 0), 1);
@@ -306,36 +272,25 @@ export class Wheel {
 
         const segmentMidAngle = segmentStartAngle + layout.segmentAngle / 2;
         const segmentDescriptor = this.segmentLabels[segmentIndex];
-        this._renderSegmentLabel(drawingContext, layout, segmentDescriptor, segmentMidAngle);
+        this._renderSegmentLabel(drawingContext, layout, layout.labels[segmentIndex], segmentMidAngle);
         this._renderSegmentEmoji(drawingContext, layout, segmentDescriptor, segmentMidAngle);
     }
 
-    _renderSegmentLabel(drawingContext, layout, segmentDescriptor, segmentMidAngle) {
-        if (!segmentDescriptor?.label) {
-            return;
-        }
-
-        const wrappedLines = wrapLabel(drawingContext, segmentDescriptor.label, layout.chordWidth, layout.fontPx);
-
+    _renderSegmentLabel(drawingContext, layout, { fontPx, lines }, segmentMidAngle) {
         drawingContext.save();
-        drawingContext.translate(
-            layout.centerX + Math.cos(segmentMidAngle) * layout.textBandRadius,
-            layout.centerY + Math.sin(segmentMidAngle) * layout.textBandRadius
-        );
+        drawingContext.translate(layout.centerX, layout.centerY);
         drawingContext.rotate(segmentMidAngle + Math.PI / 2);
         drawingContext.textAlign = "center";
         drawingContext.textBaseline = "middle";
-        drawingContext.font = `${layout.fontPx}px "Fredoka One", sans-serif`;
-        drawingContext.lineWidth = 3;
+        drawingContext.font = labelFont(fontPx);
+        drawingContext.lineJoin = "round";
+        drawingContext.lineWidth = Math.max(2, fontPx * 0.16);
         drawingContext.strokeStyle = "#fff";
         drawingContext.fillStyle = "#111";
-
-        for (let lineIndex = 0; lineIndex < wrappedLines.length; lineIndex += 1) {
-            const verticalOffset = (lineIndex - (wrappedLines.length - 1) / 2) * layout.lineHeight;
-            drawingContext.strokeText(wrappedLines[lineIndex], 0, verticalOffset);
-            drawingContext.fillText(wrappedLines[lineIndex], 0, verticalOffset);
+        for (const line of lines) {
+            drawingContext.strokeText(line.text, 0, -line.radius);
+            drawingContext.fillText(line.text, 0, -line.radius);
         }
-
         drawingContext.restore();
     }
 
@@ -389,13 +344,9 @@ export class Wheel {
         const segmentCount = Math.max(1, segmentDescriptors.length || 1);
         const segmentAngle = (2 * Math.PI) / segmentCount;
 
-        const textBandRadius = radius * 0.70;
-        const chordWidth = 2 * textBandRadius * Math.sin(segmentAngle / 2) * 0.88;
-
-        const fontPx = computeFontPx(this.drawingContext, segmentDescriptors, chordWidth, 56, 18);
-        const lineHeight = fontPx * 1.18;
-        const emojiPx = Math.round(fontPx * 1.9);
-        const emojiRadius = radius * 0.40;
+        // Measure at one readable size so a hidden or small wheel gets the same line breaks.
+        this.drawingContext.font = labelFont(MEASUREMENT_FONT_PX);
+        const measureText = (text, fontPx) => this.drawingContext.measureText(text).width * fontPx / MEASUREMENT_FONT_PX;
 
         this.layout = {
             centerX,
@@ -403,12 +354,9 @@ export class Wheel {
             radius,
             segmentCount,
             segmentAngle,
-            textBandRadius,
-            chordWidth,
-            fontPx,
-            lineHeight,
-            emojiPx,
-            emojiRadius
+            labels: segmentDescriptors.map(({ label }) => fitSegmentLabel({ text: label, radius, segmentAngle, measureText })),
+            emojiPx: Math.round(radius * WheelLabelGeometry.ICON_SIZE),
+            emojiRadius: radius * WheelLabelGeometry.ICON_CENTER
         };
 
         return this.layout;

@@ -1,8 +1,8 @@
 // @ts-check
 
 export const StorePlatform = Object.freeze({ ANDROID: 'android', IOS: 'ios' });
-export const StoreConfiguration = Object.freeze({ PATH: './data/mobile-stores.json', ELEMENT_ID: 'mobile-installation' });
-export const StoreText = Object.freeze({ PRIVACY: 'Privacy and support', PRIVACY_PATH: './privacy.html', TITLE: 'Play on your phone or tablet', ANDROID: 'Get it on Google Play', IOS: 'Download on the App Store', INVALID: 'Invalid mobile store catalog.' });
+export const StoreConfiguration = Object.freeze({ PATH: './data/mobile-stores.json', ELEMENT_ID: 'mobile-installation', CREDITS_ID: 'store-credits' });
+export const StoreText = Object.freeze({ PRIVACY: 'Privacy and support', PRIVACY_PATH: './privacy.html', TITLE: 'Play on your phone or tablet', ANDROID: 'Get it on Google Play', IOS: 'Download on the App Store', CREDITS: 'Apple, the Apple logo, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.', INVALID: 'Invalid mobile store catalog.' });
 export const RuntimeSurface = Object.freeze({ WEB: 'web', MOBILE: 'mobile' });
 export const LifecycleEvent = 'allergy-wheel:lifecycle';
 export const LifecycleState = Object.freeze({ ACTIVE: 'active', BACKGROUND: 'background', INACTIVE: 'inactive' });
@@ -513,7 +513,8 @@ export const LoadJsonErrorMessage = Object.freeze({
 export const ResultCardText = Object.freeze({
     WIN_TITLE: "You Win! 🏆",
     WIN_MESSAGE: "Amazing! You collected 10 hearts!",
-    SAFE_TO_EAT: "Safe to eat. Yummy!",
+    RESULT_OK_PREFIX: "No ",
+    RESULT_OK_SUFFIX: " here. Yum!",
     RESULT_BAD_PREFIX: "Contains your allergen: "
 });
 

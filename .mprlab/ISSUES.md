@@ -350,6 +350,30 @@ Format: `- [ ] [B042] (P1) {I007} Title`
 
 ## Improvements
 
+- [x] [I008] (P2) {I006} Improve the wheel and result screens for store screenshots
+  Goal:
+  Players and store visitors see readable dish names and a clear, accurate result.
+
+  Requirements:
+  - Keep every dish name inside its wheel segment and clear of its food icon.
+  - Keep the Stop button inside the wheel hub during a spin.
+  - Show an allergic reaction on every character when the dish contains the selected allergen.
+  - Name the selected allergen in each result. Do not state that a dish is safe to eat.
+  - Use a menu title that does not describe dishes with allergens as allergy-friendly.
+  - Use a larger result card on tablets and desktops.
+
+  Resolution:
+  On December 25, 2026, `js/utils/wheelLabels.js` replaced the shared label size with a size for each segment.
+  All 178 catalog names fit in Chromium and WebKit with the display font and the offline font.
+  `js/ui/allergicReaction.js` draws puffed cheeks, hives, and a sweat drop over the selected character.
+  A dish without the selected allergen shows `No Peanuts here. Yum!` with the applicable allergen name.
+  The menu title is `Dishes Around the World`.
+
+  Validation:
+  Unit tests cover label fitting, result text, and the reaction state.
+  Layout tests cover dish names, the Stop button size, and the tablet result card in both browser engines.
+  Final store screenshots require simulator and emulator captures of a release with these changes. F003 owns that work.
+
 - [x] [I007] (P2) {I006} Use game controls for feedback.
   Goal: Give optional feedback a clear entry and game controls.
   Requirements:
@@ -755,7 +779,18 @@ Format: `- [ ] [B042] (P1) {I007} Title`
   Release Operations:
   Signed artifacts, final artwork, store screenshots, and privacy declarations remain in `STORE-READINESS.md`.
 
-- [!] [F002] (P1) {F003,I002} Publish verified store links on the website
+- [-] [F002] (P1) {F003,I002} Publish verified store links on the website
+  Update On December 25, 2026:
+  Both public listings returned HTTP 200 and identify Allergy Wheel with an available installation action.
+  Google Play serves version 1.0.16 at `https://play.google.com/store/apps/details?id=com.mprlab.allergywheel`.
+  The App Store lookup reports version 1.0.13 at `https://apps.apple.com/app/id6809568034`.
+  `data/mobile-stores.json` contains both destinations.
+  The earlier section layout reduced the wheel to zero width on small screens when both links were present.
+  The links now share the footer with the privacy link and stay hidden during wheel play.
+  The links use the official Apple and Google badge artwork. The privacy page contains the trademark credits.
+  Android browsers show Google Play first. All other browsers show the App Store first, as Apple's badge rules request.
+  Remaining work is website publication and verification of the public installation paths.
+
   Review On October 1, 2026:
   Store link rendering, OS order, partial availability, and absent destinations have passing browser coverage.
   Both values in `data/mobile-stores.json` remain `null`.
@@ -764,8 +799,6 @@ Format: `- [ ] [B042] (P1) {I007} Title`
 
   Goal:
   Website visitors can obtain the mobile game from the game website.
-
-  Blocked: F003 must supply verified public store destinations before website links can be published.
 
   Requirements:
   - Use the delivery path selected in P001.

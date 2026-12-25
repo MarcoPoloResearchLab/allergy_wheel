@@ -14,6 +14,7 @@
 /** @typedef {import('./types.d.js').CountryDescriptor} CountryDescriptor */
 /** @typedef {import('./types.d.js').IngredientDescriptor} IngredientDescriptor */
 /** @typedef {import('./types.d.js').WheelLabelDescriptor} WheelLabelDescriptor */
+/** @typedef {import('./types.d.js').FittedWheelLabel} FittedWheelLabel */
 /** @typedef {import('./types.d.js').WheelSpinOptions} WheelSpinOptions */
 /** @typedef {import('./types.d.js').GameData} GameData */
 

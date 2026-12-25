@@ -9,6 +9,7 @@ import {
     AvatarId,
     ResultCardText
 } from "../constants.js";
+import { ALLERGIC_FACE_CLASS, createAllergicReaction } from "./allergicReaction.js";
 
 /** @typedef {import("../types.js").AllergenDescriptor} AllergenDescriptor */
 /** @typedef {import("../types.js").Dish} Dish */
@@ -354,18 +355,12 @@ export class ResultCard {
                 this.#resultBannerElement.classList.remove(ClassName.OK);
                 this.#resultBannerElement.classList.add(ClassName.BAD);
                 this.#resultTextElement.textContent = `${ResultCardText.RESULT_BAD_PREFIX}${selectedAllergenLabel}`;
-                if (this.#faceSvgElement) {
-                    this.#renderSelectedAvatar();
-                    this.#faceSvgElement.hidden = false;
-                }
             } else {
                 this.#resultBannerElement.classList.remove(ClassName.BAD);
                 this.#resultBannerElement.classList.add(ClassName.OK);
-                this.#resultTextElement.textContent = ResultCardText.SAFE_TO_EAT;
-                if (this.#faceSvgElement) {
-                    this.#faceSvgElement.hidden = true;
-                }
+                this.#resultTextElement.textContent = `${ResultCardText.RESULT_OK_PREFIX}${selectedAllergenLabel}${ResultCardText.RESULT_OK_SUFFIX}`;
             }
+            this.#renderCharacter({ hasReaction: hasTriggeringIngredient });
         }
 
         if (this.#revealSectionElement) {
@@ -397,9 +392,7 @@ export class ResultCard {
         this.#resultBannerElement.classList.remove(ClassName.BAD);
         this.#resultBannerElement.classList.add(ClassName.OK);
         this.#resultTextElement.textContent = ResultCardText.WIN_MESSAGE;
-        if (this.#faceSvgElement) {
-            this.#faceSvgElement.hidden = true;
-        }
+        this.#renderCharacter({ hasReaction: false });
 
         this.#ingredientsContainerElement.textContent = TextContent.EMPTY;
 
@@ -412,6 +405,17 @@ export class ResultCard {
 
         this.#revealSectionElement.setAttribute(AttributeName.ARIA_HIDDEN, AttributeBooleanValue.FALSE);
         return { restartButton, isDisplayed: true };
+    }
+
+    /** Show the selected character, with an allergic reaction when the dish contains the allergen. */
+    #renderCharacter({ hasReaction }) {
+        if (!this.#renderSelectedAvatar()) {
+            return;
+        }
+        this.#faceSvgElement.classList.toggle(ALLERGIC_FACE_CLASS, hasReaction);
+        if (hasReaction) {
+            this.#faceSvgElement.append(createAllergicReaction(this.#documentReference));
+        }
     }
 
     #renderSelectedAvatar() {

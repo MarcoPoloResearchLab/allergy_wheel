@@ -150,7 +150,7 @@ for (const engine of [chromium, webkit]) {
                     await page.getByRole('button', { name: 'Menu', exact: true }).click();
                     await page.locator('.menu-row--data').first().waitFor();
                     await assertStoriesFit(page, width);
-                    assert.equal(await page.getByRole('table', { name: 'Global Allergy-Friendly Menu' }).count(), 1);
+                    assert.equal(await page.getByRole('table', { name: 'Dishes Around the World' }).count(), 1);
                     await assertFilterFits(page, 'ingredient');
                     await assertFilterFits(page, 'cuisine');
                     await assertFiltering(page);

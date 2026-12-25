@@ -20,10 +20,9 @@ export function validateStoreCatalog(value) {
     })));
 }
 
-/** Order available links using browser device information, including iPad desktop mode. */
-export function orderStoreLinks(catalog, { userAgent, platform, maxTouchPoints }) {
-    const preferredPlatform = /iPad|iPhone|iPod/.test(userAgent) || (platform === 'MacIntel' && maxTouchPoints > 1)
-        ? StorePlatform.IOS : StorePlatform.ANDROID;
+/** Put Google Play first on Android. Apple's badge rules put the App Store first everywhere else. */
+export function orderStoreLinks(catalog, { userAgent }) {
+    const preferredPlatform = /Android/.test(userAgent) ? StorePlatform.ANDROID : StorePlatform.IOS;
     return [preferredPlatform, ...Object.values(StorePlatform).filter((entry) => entry !== preferredPlatform)]
         .filter((entry) => catalog[entry] !== null)
         .map((entry) => ({ platform: entry, url: catalog[entry] }));
