@@ -11,7 +11,7 @@
   "dependencies": {
     "dependencies": {
       "deepmerge": {
-        "declared": "file:vendor/deepmerge",
+        "declared": "4.3.1",
         "resolved": "4.3.1"
       },
       "expo": {

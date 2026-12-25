@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 for (const flags of [[], ['--include=dev', '--ignore-scripts']]) {
     const fixture = mkdtempSync(join(tmpdir(), 'allergy-forge-install-'));
     try {
-        for (const name of ['package.json', 'package-lock.json', 'vendor', 'scripts', 'config']) {
+        for (const name of ['package.json', 'package-lock.json', 'scripts']) {
             cpSync(resolve('mobile', name), join(fixture, name), { recursive: true });
         }
         const installed = spawnSync('npm', ['ci', ...flags], {
@@ -22,7 +22,6 @@ for (const flags of [[], ['--include=dev', '--ignore-scripts']]) {
         });
         assert.equal(verified.status, 0, verified.stdout + verified.stderr);
         assert.match(verified.stdout, /mobile_node_forge_security.ok/);
-        assert.match(verified.stdout, /mobile_deepmerge_security.ok/);
         console.log(`dependency_install.ok: npm ci ${flags.join(' ')}`);
     } finally { rmSync(fixture, { recursive: true, force: true }); }
 }

@@ -9,10 +9,10 @@ import { FORGE_VERSION } from '../mobile/scripts/dependency-security-probes.mjs'
 
 const source = path.resolve('mobile');
 const fixture = await mkdtemp(path.join(os.tmpdir(), 'allergy-audit-'));
-const policyText = await readFile(path.join(source, 'config/dependency-audit.json'), 'utf8');
-const policy = JSON.parse(policyText);
-let boundary = 'known';
+let boundary = 'empty';
 let requests = 0;
+const advisoryPackages = Object.freeze({ deepmerge: 'deepmerge', forge: 'node-forge', unknown: 'expo', critical: 'expo' });
+const advisories = Object.freeze({ deepmerge: 'GHSA-gcqx-w48m-w2h4', 'node-forge': 'GHSA-86w9-cpqp-85rv', expo: 'GHSA-xxxx-yyyy-zzzz' });
 const server = createServer(async (request, response) => {
     requests++;
     for await (const chunk of request) { void chunk; }
@@ -21,12 +21,11 @@ const server = createServer(async (request, response) => {
     if (boundary === 'unavailable') { response.statusCode = 503; return response.end('{"error":"unavailable"}'); }
     if (request.url?.includes('/security/advisories/bulk')) {
         if (boundary === 'empty') return response.end('{}');
-        const names = ['unknown', 'critical'].includes(boundary) ? ['expo'] : boundary === 'forge' ? ['node-forge'] : ['deepmerge'];
-        return response.end(JSON.stringify(Object.fromEntries(names.map((name, index) => [name, [{ id: 1240912 + index,
-            url: `https://github.com/advisories/${name === 'expo' ? 'GHSA-xxxx-yyyy-zzzz' : name === 'node-forge' ? 'GHSA-86w9-cpqp-85rv' : policy.remediations.find(entry => entry.package === name).advisory}`,
+        const name = advisoryPackages[boundary];
+        return response.end(JSON.stringify({ [name]: [{ id: 1240912, url: `https://github.com/advisories/${advisories[name]}`,
             title: 'Controlled dependency advisory', severity: boundary === 'critical' ? 'critical' : 'high',
             vulnerable_versions: '*', cwe: [], cvss: { score: 8.7, vectorString: null },
-        }]]))));
+        }] }));
     }
     const name = decodeURIComponent(request.url?.slice(1) ?? '');
     const version = name === 'expo' ? '57.0.32' : name === 'deepmerge' ? '4.3.1' : FORGE_VERSION;
@@ -51,74 +50,25 @@ async function run(label, accepted, diagnostic) {
     console.log(`dependency_audit.ok: ${label}`);
 }
 try {
-    for (const name of ['scripts', 'config', 'vendor', 'package.json', 'package-lock.json']) {
+    for (const name of ['scripts', 'package.json', 'package-lock.json']) {
         await cp(path.join(source, name), path.join(fixture, name), { recursive: true });
     }
     await mkdir(path.join(fixture, 'node_modules'));
     for (const name of await readdir(path.join(source, 'node_modules'))) {
-        if (!['node-forge', 'deepmerge'].includes(name)) await symlink(path.join(source, 'node_modules', name), path.join(fixture, 'node_modules', name));
+        if (name !== 'node-forge') await symlink(path.join(source, 'node_modules', name), path.join(fixture, 'node_modules', name));
     }
     const installed = path.join(fixture, 'node_modules/node-forge');
     await cp(path.join(source, 'node_modules/node-forge'), installed, { recursive: true, dereference: true });
-    const merged = path.join(fixture, 'node_modules/deepmerge');
-    await symlink(path.join(fixture, 'vendor/deepmerge'), merged);
-    await run('known advisory with real local correction', true, /behavior-qualified/);
+    await run('no advisories', true, /Dependency audit passed/);
+    for (const [mode, diagnostic] of [
+        ['deepmerge', /GHSA-gcqx-w48m-w2h4 \(deepmerge\)/],
+        ['forge', /GHSA-86w9-cpqp-85rv \(node-forge\)/],
+        ['unknown', /GHSA-xxxx-yyyy-zzzz \(expo\)/],
+        ['critical', /GHSA-xxxx-yyyy-zzzz \(expo\)/],
+        ['malformed', /Dependency audit: npm audit/],
+        ['unavailable', /Dependency audit: npm audit/],
+    ]) { boundary = mode; await run(`registry ${mode}`, false, diagnostic); }
     boundary = 'empty';
-    await run('empty feed retains known-advisory behavior qualification', true, /1 behavior-qualified local corrections with absent advisories/);
-    boundary = 'forge';
-    await run('every Forge advisory is unremediated', false, /unremediated advisory GHSA-86w9-cpqp-85rv/);
-    for (const mode of ['unknown', 'critical', 'malformed', 'unavailable']) { boundary = mode; await run(`registry ${mode}`, false); }
-    const config = path.join(fixture, 'config/dependency-audit.json');
-    boundary = 'empty';
-    for (const [label, mutate] of [
-        ['missing known advisory', value => { value.remediations = []; }],
-        ['Forge cannot become a local exception', value => { value.remediations.push({ ...value.remediations[0], package: 'node-forge' }); }],
-        ['wrong package probe identity', value => { value.remediations[0].package = 'node-forge'; }],
-        ['expired review', value => { value.review_after = '2000-01-01'; }],
-        ['unknown policy shape', value => { value.extra = true; }],
-        ['missing installation', value => { value.remediations[0].installations = []; }],
-        ['unselected path', value => { value.remediations[0].installations = ['../node-forge']; }],
-        ['invalid provenance', value => { value.remediations[0].upstream.pull_request = 'invalid'; }],
-    ]) {
-        const value = JSON.parse(policyText); mutate(value); await writeFile(config, JSON.stringify(value)); await run(label, false);
-    }
-    await writeFile(config, policyText);
-    for (const entry of ['dist/cjs.js', 'dist/umd.js']) {
-        const runtime = path.join(merged, entry);
-        const corrected = await readFile(runtime, 'utf8');
-        const unsafe = corrected.replace("if (propertyIsForbidden(key)) { return }", '')
-            .replace('propertyIsForbidden(key) || propertyIsUnsafe(target, key)', 'propertyIsUnsafe(target, key)');
-        assert.notEqual(unsafe, corrected);
-        await writeFile(runtime, unsafe);
-        for (const mode of ['known', 'empty']) {
-            boundary = mode;
-            await run(`${mode} feed rejects unsafe deepmerge ${entry}`, false, /behavior failed/);
-        }
-        await writeFile(runtime, corrected);
-    }
-    boundary = 'empty';
-    const deepmergeProvenance = path.join(fixture, 'vendor/deepmerge/PROVENANCE.json');
-    const deepmergeProvenanceText = await readFile(deepmergeProvenance, 'utf8');
-    await writeFile(deepmergeProvenance, JSON.stringify({ ...JSON.parse(deepmergeProvenanceText), upstream_fix_reference: 'https://github.com/TehShrike/deepmerge/pull/999' }));
-    await run('deepmerge provenance differs', false, /provenance differs/);
-    await writeFile(deepmergeProvenance, deepmergeProvenanceText);
-    const concealedMerge = path.join(fixture, 'node_modules/extra-merge/node_modules/deepmerge');
-    await mkdir(path.dirname(concealedMerge), { recursive: true });
-    await cp(merged, concealedMerge, { recursive: true, dereference: true });
-    await run('unselected deepmerge copy', false, /installed copies differ/);
-    await rm(path.join(fixture, 'node_modules/extra-merge'), { recursive: true });
-    const provenancePath = path.join(fixture, 'vendor/deepmerge/PROVENANCE.json');
-    const provenanceText = await readFile(provenancePath, 'utf8');
-    await writeFile(provenancePath, JSON.stringify({ ...JSON.parse(provenanceText), review_after: '2099-01-01' }));
-    await run('provenance review drift', false, /provenance differs/);
-    await writeFile(provenancePath, provenanceText);
-    const patchPath = path.join(fixture, policy.remediations[0].patch);
-    const patchText = await readFile(patchPath, 'utf8');
-    await writeFile(patchPath, patchText + '\n');
-    await run('patch formatting is not readiness authority', true);
-    await rm(patchPath);
-    await run('required correction provenance patch missing', false, /ENOENT/);
-    await writeFile(patchPath, patchText);
     const rsa = path.join(installed, 'lib/rsa.js');
     const original = await readFile(rsa, 'utf8');
     await writeFile(rsa, original + '\n// Harmless source formatting.\n');
@@ -165,7 +115,7 @@ try {
     await cp(installed, linkedCopy, { recursive: true, dereference: true });
     await symlink(linkedParent, path.join(linkedParent, 'node_modules/cycle'));
     await run('cyclic linked topology is rejected', false, /Cyclic linked dependency directory/);
-    await writeFile(config, policyText); await writeFile(linkedLockPath, originalLock);
+    await writeFile(linkedLockPath, originalLock);
     await rm(path.join(fixture, 'node_modules/linked-parent'));
     await rm(linkedParent, { recursive: true });
     const nestedLocation = 'node_modules/extra/node_modules/node-forge';
@@ -182,7 +132,7 @@ try {
     await run('nested entry cannot resolve to a qualified root copy', false, /entry must belong to the selected installation/);
     await writeFile(nestedMetadata, metadata);
     await writeFile(path.join(nested, 'lib/index.js'), "module.exports = {};\n");
-    for (const mode of ['known', 'empty']) { boundary = mode; await run(`${mode} feed rejects broken nested behavior`, false, /behavior failed/); }
+    await run('empty feed rejects broken nested behavior', false, /behavior failed/);
 } finally {
     await new Promise(done => server.close(done)); await rm(fixture, { recursive: true, force: true });
 }

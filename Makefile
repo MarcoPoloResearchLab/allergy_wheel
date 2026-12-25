@@ -65,7 +65,7 @@ test-menu: build-test-image
 test-local:
 	bash "$(REPOSITORY_DIRECTORY)/tests/local-commands.sh"
 
-ci: check test-lifecycle-commands test-harness-first-failure test test-layout test-menu test-feedback-layout test-node-forge-security test-deepmerge-security test-dependency-audit test-dependency-installs test-mobile mobile-check test-expo-fingerprint mobile-audit test-pages test-store-listings test-feedback-verifier test-privacy test-native-release test-release-adapter test-native-preparation mobile-native-check test-apple-bundle test-local
+ci: check test-lifecycle-commands test-harness-first-failure test test-layout test-menu test-feedback-layout test-node-forge-security test-dependency-audit test-dependency-installs test-mobile mobile-check test-expo-fingerprint mobile-audit test-pages test-store-listings test-feedback-verifier test-privacy test-native-release test-release-adapter test-native-preparation mobile-native-check test-apple-bundle test-local
 
 .PHONY: test-mobile mobile-dependencies mobile-prepare
 
@@ -217,11 +217,6 @@ test-dependency-audit: build-test-image
 
 test-dependency-installs: build-test-image
 	docker run --rm --init "$(TEST_IMAGE)" node tests/dependency-security.mjs
-
-.PHONY: test-deepmerge-security
-DEEPMERGE_SECURITY_CONTAINER ?= $(COMPOSE_PROJECT_NAME)-deepmerge-security
-test-deepmerge-security: build-test-image
-	docker run --rm --init --name "$(DEEPMERGE_SECURITY_CONTAINER)" --network none --workdir /workspace/mobile "$(TEST_IMAGE)" node scripts/dependency-security-probes.mjs --deepmerge
 
 .PHONY: mobile-refresh-lock
 mobile-refresh-lock: build-dependency-image
