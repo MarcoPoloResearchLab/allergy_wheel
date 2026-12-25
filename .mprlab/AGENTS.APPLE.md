@@ -39,7 +39,7 @@ Keep separate named products and workflows when an application has both distribu
 
 ## Ownership
 
-MPRLab-Gateway owns shared native build execution, signing, store publication, and release evidence.
+`fwd` owns shared native build execution, signing, store publication, and release evidence.
 Each application owns its identifiers, native project, shared scheme, dependencies, version policy, and selected private inputs.
 
 - Keep iOS identifiers and build inputs in the application adapter and the selected deployment manifest.
@@ -101,7 +101,7 @@ An ignored environment file does not arrive with a Git clone.
 
 ## Validation
 
-Use `.mprlab/POLICY.md` for integration tests and final validation.
+Use `.mprlab/POLICY.md` for unit tests and final validation. Write the required integration tests for changed native boundaries.
 Controlled native tools prove the shared command contract.
 A successful local build with actual Apple signing inputs proves native signing for that application.
 A verified store record proves submission of the selected artifact.

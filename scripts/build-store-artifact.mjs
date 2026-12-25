@@ -33,7 +33,7 @@ if (!Number.isFinite(milliseconds) || new Date(milliseconds).toISOString().repla
 // The sealed release timestamp allocates one store number for both native platforms.
 const buildNumber = milliseconds / 1000;
 if (!Number.isInteger(buildNumber) || buildNumber < 1 || buildNumber > 2100000000) throw new Error('Release build number exceeds the store range.');
-const gateway = process.env.MPRLAB_GATEWAY_EXECUTABLE;
+const gateway = process.env.FWD_EXECUTABLE;
 if (!gateway || !isAbsolute(gateway)) throw new Error('Release requires the authoritative gateway executable.');
 const config = JSON.parse(await readFile(join(sourceRoot, 'app.json'), 'utf8')).expo;
 const request = {
