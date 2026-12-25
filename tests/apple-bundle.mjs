@@ -38,9 +38,11 @@ try {
   const bundle = readFileSync(resolve(output, "AllergyWheel.app/main.jsbundle"), "utf8");
   assert.match(bundle, /__DEV__=false/);
   const map = JSON.parse(readFileSync(resolve(output, "main.map"), "utf8"));
-  assert.ok(map.sources.some((/** @type {string} */ source) => /(?:^|\/)App\.js$/.test(source)));
-  assert.ok(map.sources.some((/** @type {string} */ source) => /(?:^|\/)index\.js$/.test(source)));
-  assert.ok(map.sources.some((source) => /generated\/game\.json$/.test(source)));
+  // Metro writes an indexed source map. Each section contains the map of one module.
+  const sources = map.sections.flatMap((/** @type {{ map: { sources: string[] } }} */ section) => section.map.sources);
+  assert.ok(sources.some((/** @type {string} */ source) => /(?:^|\/)App\.js$/.test(source)));
+  assert.ok(sources.some((/** @type {string} */ source) => /(?:^|\/)index\.js$/.test(source)));
+  assert.ok(sources.some((source) => /generated\/game\.json$/.test(source)));
   console.info("allergy_apple_production_bundle.ok");
 } finally {
   rmSync(output, { recursive: true, force: true });

@@ -9,8 +9,8 @@
     "test": "node scripts/run-browser-tests.mjs"
   },
   "devDependencies": {
-    "esbuild": "0.28.1",
-    "playwright": "^1.55.1",
-    "yaml": "2.9.0"
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "yaml": "2.9.1"
   }
 }

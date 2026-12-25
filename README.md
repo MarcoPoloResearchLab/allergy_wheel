@@ -172,12 +172,18 @@ An accepted build does not prove store review or public availability.
 F003 retains those separate acceptance requirements.
 
 Native builds require Node 22.19 or later on the build host.
-Android also requires JDK 17, Android SDK 36, and NDK 27.1.12297006.
+Android also requires Android SDK 37, NDK 27.1.12297006, and Java 17 or later to start Gradle.
+Gradle downloads and runs the JDK that `mobile/scripts/gradle-daemon-jvm.properties` selects, so the build does not depend on the Java version of the host.
 Set `ANDROID_HOME` to the installed SDK directory.
 The default macOS SDK path is `$HOME/Library/Android/sdk`.
 iOS requires macOS, Xcode, an installed iOS simulator, Ruby, and CocoaPods.
-The local iOS build used Xcode 26.6 with the iOS 26.5 simulator SDK.
+The local iOS build used Xcode 27.3 with the iOS simulator SDK that it contains.
 These native prerequisites are separate from Docker-only browser development.
+
+To move to the latest stable Expo SDK, run `make mobile-update-dependencies`, then `make mobile-prepare-store`.
+The update excludes third-party package versions that were published in the last three days.
+It does not delay the Expo, React Native, and Metro packages, because `make mobile-check` requires the versions that Expo currently selects.
+The Expo SDK selects the React Native, Gradle, Android Gradle Plugin, and Kotlin versions that it supports.
 
 1. Run `make mobile-dependencies`.
 2. Run `make mobile-prepare`.

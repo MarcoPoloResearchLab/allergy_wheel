@@ -30,10 +30,10 @@ P001 and F004 retain the owner decisions. P002 preserves the earlier decision hi
 | Subject | Contract |
 | --- | --- |
 | Platforms | Android and iOS phones and tablets |
-| Minimum OS | Android 7.0, API 24, and iOS 16.4, from the generated Expo SDK 57 projects |
+| Minimum OS | Android 7.0, API 24, and iOS 16.4, from the generated Expo SDK 58 projects |
 | Distribution | Google Play and the Apple App Store |
 | Website | Verified store links when available, with OS detection |
-| Toolchain | Expo SDK 57, React Native 0.86, and React Native WebView |
+| Toolchain | Expo SDK 58, React Native 0.88, and React Native WebView |
 | Audience | Ages six and older, restored after the recipe revision |
 | Countries | All countries, subject to store availability and applicable requirements |
 | Price | No charges, advertisements, or in-app purchases |
@@ -42,10 +42,8 @@ P001 and F004 retain the owner decisions. P002 preserves the earlier decision hi
 | Support | `support@mprlab.com` |
 | Offline play | Complete game resources available from the first installed launch |
 
-The source review inspected Hecate and LoopAware `mobile/package.json` and StillPuzzle `package.json`.
-Each project uses Expo SDK 57 and React Native 0.86.
-The selected dependency lock uses Expo 57.0.34 and React Native 0.86.3.
-The selected adapter uses React Native WebView 13.16.1.
+The selected dependency lock uses Expo 58.1.5 and React Native 0.88.2.
+The selected adapter uses React Native WebView 14.0.1.
 PWA installation and website APK downloads are outside the selected delivery path.
 
 ## Architecture
@@ -300,10 +298,10 @@ Signed artifact, store submission, review, and public availability require separ
 ## iOS Scene Lifecycle
 
 B050 selects the Expo scene lifecycle for Xcode 27 and iOS 27.
-The source plugin sets `ios.enableSceneSupport` to `true`.
-It keeps `ios.buildReactNativeFromSource` at `true` and `usePrecompiledModules` at `false`.
+Expo SDK 58 generates the scene lifecycle without a plugin option.
+The source plugin keeps `ios.buildReactNativeFromSource` at `true` and `usePrecompiledModules` at `false`.
 Run `make mobile-prepare-store` after a native config or dependency change.
-The real Expo generator test verifies `EXExpoAppSceneDelegate` and `ExpoReactNativeFactoryProvider`.
+The real Expo generator test verifies the generated `SceneDelegate` and `ExpoReactNativeFactoryProvider`.
 Simulator startup evidence remains separate from signed store artifacts.
 The unsigned version 1.0.1 simulator build displayed the game on iOS 27.0 with the iOS 27.1 SDK.
 
@@ -312,22 +310,24 @@ The unsigned version 1.0.1 simulator build displayed the game on iOS 27.0 with t
 Android preparation runs `mobile/scripts/prepare-android-build-policy.mjs` after Expo.
 The generated `gradlew` supplies `-Pkotlin.compiler.execution.strategy=in-process`.
 The JVM metaspace limit is `1g`.
+Preparation also copies `mobile/scripts/gradle-daemon-jvm.properties` into the Android project.
+This file selects JDK 26 for the Gradle daemon and contains its download addresses.
+JDK 26 is the latest Java version that the Expo SDK 58 Gradle version, 9.4.1, supports.
+Gradle downloads this JDK when the host does not have it. A newer host Java version, such as 27, only starts Gradle.
+Gradle 9.8 and later support Java 27, but their Kotlin 2.4 libraries are not compatible with the Kotlin 2.2 build plugins of React Native 0.88.
 Preparation keeps the heap, parallel execution, workers, ABI selection, and signing inputs unchanged.
 `make test-native-release` verifies real launcher arguments and repeated preparation.
 
 ## Expo Dependency Qualification
 
-The selected versions are `expo 57.0.34`, `expo-build-properties 57.0.24`, and React Native `0.86.3`.
-The Expo override reuses the application SDK range for CLI peer dependencies.
-Fingerprint `0.20.17` does not depend on Glob. Its scoped override selects `minimatch 11.0.13` for the [Minimatch advisory](https://github.com/advisories/GHSA-3924-r96c-gp9w).
-The lockfile selects `glob 14.0.9` for the [Glob advisory](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g).
-It also selects patched `cross-spawn`, `semver`, `terser`, and `ws` versions.
-The lockfile selects `joi 17.13.9` for the [Joi advisory](https://github.com/advisories/GHSA-4528-x5fx-h6hg).
+The selected versions are `expo 58.1.5`, `expo-build-properties 58.0.12`, and React Native `0.88.2`.
+`make mobile-update-dependencies` selects the latest stable Expo SDK and the package versions that this SDK supports.
+One override remains. It selects `minimatch 11.0.21` for Expo Fingerprint because of the [Minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).
 
 The registry package `node-forge 1.4.5` replaces the local Forge package.
 It uses the [upstream RSA implementation](https://github.com/digitalbazaar/forge/blob/936b24d939dc7261ee37982576f9cf2b410084ee/lib/rsa.js#L1240-L1254).
 The RSA and Expo certificate checks remain required for every installed Forge copy.
-The registry package `deepmerge 4.3.1` replaces the local Deepmerge package and its correction.
+The React Native CLI selects the registry package `deepmerge 4.3.1`.
 GitHub withdrew the [Deepmerge advisory](https://github.com/advisories/GHSA-gcqx-w48m-w2h4) on November 16, 2026.
 Any advisory that `npm audit` reports causes the audit to fail.
 

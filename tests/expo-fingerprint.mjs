@@ -9,9 +9,8 @@ const mobileRoot = resolve('mobile');
 const mobileRequire = createRequire(join(mobileRoot, 'package.json'));
 const expoRequire = createRequire(mobileRequire.resolve('expo/package.json'));
 const { createFingerprintAsync, diffFingerprintChangesAsync } = expoRequire('@expo/fingerprint');
-const fingerprintMetadata = expoRequire('@expo/fingerprint/package.json');
 const fingerprintRequire = createRequire(expoRequire.resolve('@expo/fingerprint/package.json'));
-const selectedPackages = mobileRequire('./package.json').overrides[`${fingerprintMetadata.name}@${fingerprintMetadata.version}`];
+const selectedPackages = mobileRequire('./package.json').overrides['@expo/fingerprint'];
 for (const [name, version] of Object.entries(selectedPackages)) {
     assert.equal(fingerprintRequire(`${name}/package.json`).version, version, `Fingerprint must load the selected patched ${name} version.`);
 }
