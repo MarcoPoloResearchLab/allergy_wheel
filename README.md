@@ -230,9 +230,13 @@ The gate and agreement do not establish legal parental consent or store acceptan
 ## Website installation and publication
 
 `data/mobile-stores.json` is the source for verified store destinations.
-Both values remain `null` until their corresponding listings are verified.
-The installation section stays hidden when no destination is available.
-When both destinations exist, OS detection places the matching link first and preserves the other link.
+It links to the public Google Play and App Store listings, verified on December 25, 2026.
+Set a value to `null` when its listing is not available. The website then omits that link.
+The footer shows the store links on the selection and menu screens. They stay hidden during wheel play.
+When both destinations exist, Android browsers show Google Play first. All other browsers show the App Store first.
+The links use the official badge artwork in `assets/img` without modification.
+Keep both badges at the same height, at least 40 pixels, with clear space of one-quarter of that height.
+The privacy page contains the required trademark credits.
 The browser game and mobile privacy link remain available.
 
 The Pages manifest selects `gh-pages` and the existing `allergy.mprlab.com` domain.
