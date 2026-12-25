@@ -10,6 +10,7 @@ try {
         await cp(resolve(name), join(fixture, name), { recursive: true });
     }
     await mkdir(join(fixture, 'mobile/scripts'), { recursive: true });
+    await cp(resolve('mobile/scripts/gradle-daemon-jvm.properties'), join(fixture, 'mobile/scripts/gradle-daemon-jvm.properties'));
     for (const name of ['app.json', 'package.json', 'package-lock.json', 'plugins', 'index.js', 'App.js', 'metro.config.js', 'lifecycle.js', 'constants.js', 'parents.html', 'android', 'ios']) {
         await cp(resolve('mobile', name), join(fixture, 'mobile', name), { recursive: true, filter: path => !/(?:^|\/)(?:Pods|build|node_modules|\.gradle)(?:\/|$)/.test(path) });
     }
@@ -47,6 +48,11 @@ try {
     await writeFile(gradle, originalGradle.replace("applicationId 'com.mprlab.allergywheel'", "// applicationId 'com.mprlab.allergywheel'\n        applicationId 'com.public.invalid'"));
     result = verify(); assert.notEqual(result.status, 0); assert.match(result.stderr, /identifier|configuration|application/i);
     await writeFile(gradle, originalGradle);
+    const daemonJvm = join(fixture, 'mobile/scripts/gradle-daemon-jvm.properties');
+    const originalDaemonJvm = await readFile(daemonJvm, 'utf8');
+    await writeFile(daemonJvm, originalDaemonJvm.replace(/^toolchainVersion=.*$/m, 'toolchainVersion=1'));
+    result = verify(); assert.notEqual(result.status, 0); assert.match(result.stderr, /Gradle JDK selection differs/);
+    await writeFile(daemonJvm, originalDaemonJvm);
     const preparation = join(fixture, 'mobile/native-preparation.json');
     await writeFile(preparation, JSON.stringify({ schema_version: 1, files: { 'app.json': 'obsolete' } }));
     result = verify(); assert.notEqual(result.status, 0); assert.match(result.stderr, /obsolete native preparation/);
@@ -60,5 +66,5 @@ try {
     await writeFile(packageFile, JSON.stringify(packageMetadata));
     await rm(join(fixture, 'mobile/ios/Podfile'));
     result = verify(); assert.notEqual(result.status, 0); assert.match(result.stderr, /missing native input/);
-    console.info('Native preparation rejects identity, native config, obsolete records, changed dependencies, and missing native inputs.');
+    console.info('Native preparation rejects identity, native config, JDK selection, obsolete records, changed dependencies, and missing native inputs.');
 } finally { await rm(fixture, { recursive: true, force: true }); }
