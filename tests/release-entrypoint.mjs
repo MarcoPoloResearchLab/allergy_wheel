@@ -34,7 +34,7 @@ process.exit(Number(process.env.TEST_GATEWAY_EXIT || 0));
 `);
         const result = spawnSync('make', ['--no-print-directory', target], {
             cwd: applicationRoot, input: 'operator input must not reach Gateway', encoding: 'utf8',
-            env: { ...process.env, MPRLAB_GATEWAY_EXECUTABLE: process.execPath,
+            env: { ...process.env, FWD_EXECUTABLE: process.execPath,
                 TEST_GATEWAY_RECEIPT: receiptPath, ALLERGY_WHEEL_ANDROID_KEYSTORE: 'ambient input',
                 GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'fixture.key', GIT_CONFIG_VALUE_0: 'operator value' }
         });
@@ -47,7 +47,7 @@ process.exit(Number(process.env.TEST_GATEWAY_EXIT || 0));
         assert.deepEqual(receipt.git, { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'fixture.key', GIT_CONFIG_VALUE_0: 'operator value' });
         const failed = spawnSync('make', ['--no-print-directory', target], {
             cwd: applicationRoot, encoding: 'utf8',
-            env: { ...process.env, MPRLAB_GATEWAY_EXECUTABLE: process.execPath,
+            env: { ...process.env, FWD_EXECUTABLE: process.execPath,
                 TEST_GATEWAY_RECEIPT: receiptPath, TEST_GATEWAY_EXIT: '47' }
         });
         assert.notEqual(failed.status, 0);
@@ -64,7 +64,7 @@ process.exit(Number(process.env.TEST_GATEWAY_EXIT || 0));
 async function testCapturedAdapter(platform) {
     const root = await mkdtemp(join(tmpdir(), 'allergy-captured-adapter-'));
     try {
-        const gateway = process.env.MPRLAB_GATEWAY_EXECUTABLE;
+        const gateway = process.env.FWD_EXECUTABLE;
         assert.ok(gateway, 'Select the installed Gateway executable.');
         await mkdir(join(root, '.mprlab/deploy'), { recursive: true });
         await mkdir(join(root, 'configs/signing'), { recursive: true });
@@ -136,7 +136,7 @@ const result = spawnSync(process.execPath, [${JSON.stringify(join(root, 'scripts
 process.stdout.write(result.stdout); process.stderr.write(result.stderr); process.exit(result.status ?? 1);
 `);
         const result = spawnSync(gateway, ['bootstrap-run', '--repo-root', root, '--operation', 'app-release', '--', process.execPath, runner], {
-            cwd: root, input: '', encoding: 'utf8', env: { ...process.env, MPRLAB_GATEWAY_EXECUTABLE: gateway }
+            cwd: root, input: '', encoding: 'utf8', env: { ...process.env, FWD_EXECUTABLE: gateway }
         });
         assert.equal(result.status, 2, result.stderr);
         assert.match(result.stderr, /mobile build requires an absolute MPRLAB_MOBILE_BUILD_INTENT/);

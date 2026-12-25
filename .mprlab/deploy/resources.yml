@@ -74,6 +74,10 @@ mprlab_resources:
         app_store_id: '6809568034'
         destination: app_store
         track: production
+        app_review:
+          whats_new:
+          - locale: en-US
+            text: Improved recovery when the game view stops unexpectedly.
     google_play:
       applications:
       - id: mobile-android

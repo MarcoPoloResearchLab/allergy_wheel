@@ -4,6 +4,21 @@ F003 owns public store delivery. F001 owns software acceptance. This record reta
 F004 supplies the data contract. P002 preserves the decision history. B046 corrected the native store metadata source.
 Dated sections preserve earlier preparation evidence. The current operation sequence controls remaining work.
 
+## App Review Note Adoption On November 19, 2026
+
+The selected iOS App Store publication now declares this `en-US` What's New text:
+“Improved recovery when the game view stops unexpectedly.”
+The note describes the game WebView remount in `mobile/App.js` after an iOS or Android renderer termination.
+This is an update declaration; the first-release exception does not apply.
+
+Gateway v9.3.6 rejects `app_review.whats_new` as an unknown field.
+Adopt this manifest together with a newly released and installed Gateway that accepts the App Review note contract.
+Record that Gateway version during adoption and validate this selected manifest before the application lifecycle.
+The new contract requires update notes at startup, including retries.
+
+The native source versions remain governed by the existing release process.
+Gateway release, publication, installation, and the application submission remain separate operations.
+
 ## Current Operation Status On November 6, 2026
 
 Google Play has version `1.0.10`, build `1794000541`, in review.

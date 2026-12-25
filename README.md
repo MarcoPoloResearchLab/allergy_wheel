@@ -154,8 +154,8 @@ The native Android process does not receive the GitHub token.
 For runtime qualification, select the exact published Gateway version and its matching Linux archive:
 
 ```sh
-MPRLAB_GATEWAY_TEST_VERSION=v7.0.3 \
-MPRLAB_GATEWAY_TEST_ARCHIVE=/absolute/path/mprlab-gateway-v7.0.3-linux-arm64.tar.gz \
+FWD_TEST_VERSION="${FWD_VERSION:?select a published fwd version}" \
+FWD_TEST_ARCHIVE="/absolute/path/fwd-${FWD_VERSION}-linux-arm64.tar.gz" \
 make test-gateway-contract
 ```
 
@@ -236,7 +236,7 @@ Public policy verification passed. The unchanged website deployment retry passed
 I002 records the prepared publication contract.
 Use the publication procedure in `.mprlab/MOBILE-READINESS.md` only after an explicit deployment request.
 The repository `release`, `publish`, and `deploy` targets invoke the installed Gateway with an explicit application root.
-Set `MPRLAB_GATEWAY_EXECUTABLE` to select its executable.
+Set `FWD_EXECUTABLE` to select its executable.
 The selected manifest declares the website and the exact restored mobile store destinations.
 Qualified LoopAware v1.1.9 passed approved synthetic site deletion and preservation of all 27 unrelated sites.
 Signed artifacts, Google child audience certification, provider publication, review, and public store availability remain separate operations.

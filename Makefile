@@ -10,7 +10,7 @@ COMPOSE = docker compose --env-file /dev/null --project-name "$(COMPOSE_PROJECT_
 TEST_IMAGE = $(COMPOSE_PROJECT_NAME)-tests:local
 DEPENDENCY_IMAGE = $(COMPOSE_PROJECT_NAME)-dependencies:local
 
-MPRLAB_GATEWAY_EXECUTABLE ?= mprlab-gateway
+FWD_EXECUTABLE ?= fwd
 
 .PHONY: help up down check test test-local ci build-test-image build-dependency-image
 
@@ -162,7 +162,7 @@ verify-feedback: build-test-image
 	docker run --rm --init --shm-size=1g "$(TEST_IMAGE)" node scripts/verify-feedback.mjs
 
 release publish deploy:
-	@CI=1 "$(MPRLAB_GATEWAY_EXECUTABLE)" "$@" --app-root "$(REPOSITORY_DIRECTORY)" </dev/null
+	@CI=1 "$(FWD_EXECUTABLE)" "$@" --app-root "$(REPOSITORY_DIRECTORY)" </dev/null
 
 .PHONY: test-native-release
 test-native-release: build-test-image

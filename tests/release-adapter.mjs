@@ -37,7 +37,7 @@ process.stdin.on('end', () => {
     process.stdout.write(JSON.stringify({ ALLERGY_WHEEL_ANDROID_KEYSTORE: process.env.TEST_CAPTURED_SIGNING_PATH }));
 });
 `);
-    const environment = { ...process.env, MPRLAB_GATEWAY_EXECUTABLE: process.execPath,
+    const environment = { ...process.env, FWD_EXECUTABLE: process.execPath,
         MPRLAB_APP_ROOT: directory, MPRLAB_ARTIFACT_VERSION: 'v1.2.3',
         TEST_CAPTURED_SIGNING_PATH: join(directory, 'configs/signing/android.p12'),
         ALLERGY_WHEEL_ANDROID_KEYSTORE: '/stale-ambient-signing-path' };
