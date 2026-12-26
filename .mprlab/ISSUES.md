@@ -11,6 +11,30 @@ Format: `- [ ] [B042] (P1) {I007} Title`
 
 ## BugFixes
 
+- [-] [B062] (P1) Let a release replace an earlier unreleased App Store version
+  Goal:
+  A new release reaches App Review and the website when App Store Connect holds an earlier unreleased version.
+
+  Evidence:
+  On December 25, 2026, the v1.0.18 publication submitted the Android build and uploaded iOS build `1798243509`.
+  The review submission stopped with `app Store Connect version has a conflicting attached build`.
+  FWD reported `mutation_status: not_started`. The website publication did not start.
+  The website reported v1.0.13, and the public App Store version was 1.0.13.
+  The FWD v9.3.61 source shows that this error requires a selected App Store version with a different attached build.
+  An unsent earlier draft is the probable cause. App Store Connect was not examined.
+  The releases v1.0.14 through v1.0.18 have no `mprlab-publication.json` completion record.
+
+  Requirements:
+  - Declare `app_review.replace_earlier_queued_submission: true` for the iOS App Store delivery.
+  - Describe the changes since public version 1.0.13 in the What's New text.
+  - Keep the `after_approval` release type.
+
+  Consequence:
+  A later release can cancel the review of an earlier App Store version. Apple then starts the new review from the beginning.
+
+  Remaining:
+  Publish a new release after merge. Verify its App Review submission, completion record, and public website marker.
+
 - [x] [B061] (P1) Restore the game after mobile WebView process termination
   Goal:
   Recover the blank game while the native Feedback entry remains usable.
