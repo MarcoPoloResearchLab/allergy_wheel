@@ -4,9 +4,18 @@ F003 owns public store delivery. F001 owns software acceptance. This record reta
 F004 supplies the data contract. P002 preserves the decision history. B046 corrected the native store metadata source.
 Dated sections preserve earlier preparation evidence. The current operation sequence controls remaining work.
 
+## App Review Replacement On December 25, 2026
+
+The iOS App Store delivery declares `replace_earlier_queued_submission: true`. FWD v9.3.61 or later is necessary.
+A new release can reuse an earlier unsent App Store version, or cancel its review, and then submit the new version and build.
+Each replacement starts App Review from the beginning. Frequent releases can postpone approval.
+FWD does not cancel a review that contains other active items, and it does not withdraw an approval.
+Update the What's New text in `.mprlab/deploy/resources.yml` before each release that changes the game for players.
+B062 records the v1.0.18 publication failure and the remaining verification.
+
 ## App Review Note Adoption On November 19, 2026
 
-The selected iOS App Store publication now declares this `en-US` What's New text:
+The selected iOS App Store publication declared this `en-US` What's New text on that date:
 “Improved recovery when the game view stops unexpectedly.”
 The note describes the game WebView remount in `mobile/App.js` after an iOS or Android renderer termination.
 This is an update declaration; the first-release exception does not apply.

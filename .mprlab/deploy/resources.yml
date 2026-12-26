@@ -129,9 +129,14 @@ mprlab_resources:
         app_store_connect:
             ios:
                 - app_review:
+                    replace_earlier_queued_submission: true
                     whats_new:
                         - locale: en-US
-                          text: Improved recovery when the game view stops unexpectedly.
+                          text: >-
+                            Dish names are easier to read on the wheel.
+                            Results name your allergen, and your character reacts when a dish contains it.
+                            The feedback screen has a new look.
+                            The game also recovers better if its view stops unexpectedly.
                   app_store_id: "6809568034"
                   artifact:
                     id: mobile
