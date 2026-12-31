@@ -8,7 +8,8 @@ if [ ! -d "$ANDROID_HOME" ]; then
     exit 1
 fi
 cd "$mobile_repository/mobile/android"
-bash gradlew :app:assembleDebug --no-daemon --console=plain
+# The React Native bundle task does not track mobile/generated/*.json, so Gradle would otherwise reuse an earlier game.
+bash gradlew :app:createBundleDebugJsAndAssets --rerun :app:assembleDebug --no-daemon --console=plain
 mkdir -p "$mobile_repository/artifacts/android"
 cp app/build/outputs/apk/debug/app-debug.apk "$mobile_repository/artifacts/android/allergy-wheel-development.apk"
 
