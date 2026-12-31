@@ -323,9 +323,9 @@ Preparation keeps the heap, parallel execution, workers, ABI selection, and sign
 
 The selected versions are `expo 58.1.5`, `expo-build-properties 58.0.12`, and React Native `0.88.2`.
 `make mobile-update-dependencies` selects the latest stable Expo SDK and the package versions that this SDK supports.
-One override remains. It selects `minimatch 11.0.21` for Expo Fingerprint because of the [Minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).
+One override remains. It selects `minimatch 11.0.28` for Expo Fingerprint because of the Minimatch advisories [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr), and [GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g).
 
-The registry package `node-forge 1.4.5` replaces the local Forge package.
+The registry package `node-forge 1.5.0` replaces the local Forge package. Versions 1.4.6 and earlier have known certificate and TLS advisories.
 It uses the [upstream RSA implementation](https://github.com/digitalbazaar/forge/blob/936b24d939dc7261ee37982576f9cf2b410084ee/lib/rsa.js#L1240-L1254).
 The RSA and Expo certificate checks remain required for every installed Forge copy.
 The React Native CLI selects the registry package `deepmerge 4.3.1`.
