@@ -20,6 +20,7 @@ try {
         assert.equal(createHash('sha256').update(await readFile(join(output, relative))).digest('hex'), digest, relative);
     }
     assert.equal(await readFile(join(output, 'google/en-US/short-description.txt'), 'utf8'), `${metadata.google.shortDescription}\n`);
+    assert.equal(await readFile(join(output, 'apple/en-US/promotional-text.txt'), 'utf8'), `${metadata.apple.promotionalText}\n`);
     assert.equal(await readFile(join(output, 'apple/en-US/description.txt'), 'utf8'), `${metadata.description}\n`);
     assert.equal(await readFile(join(output, 'google/en-US/full-description.txt'), 'utf8'), `${metadata.description}\n`);
     assert.equal(await readFile(join(output, 'apple/en-US/review-notes.txt'), 'utf8'), `${metadata.reviewNotes}\n`);
@@ -41,6 +42,7 @@ try {
     for (const scenario of [
         { name: 'long-description', change: (value) => { value.google.shortDescription = 'a'.repeat(81); }, diagnostic: /google.shortDescription/ },
         { name: 'long-subtitle', change: (value) => { value.apple.subtitle = 'a'.repeat(31); }, diagnostic: /apple.subtitle/ },
+        { name: 'long-promotional-text', change: (value) => { value.apple.promotionalText = 'a'.repeat(171); }, diagnostic: /apple.promotionalText/ },
         { name: 'unpublished-url', change: (value) => { value.privacyUrl = 'https://example.com/privacy'; }, diagnostic: /privacyUrl/ },
         { name: 'missing-contact', change: (value) => { value.supportEmail = ''; }, diagnostic: /supportEmail/ },
         { name: 'unknown-field', change: (value) => { value.appStoreId = '1234567890'; }, diagnostic: /Unknown listing field/ }
