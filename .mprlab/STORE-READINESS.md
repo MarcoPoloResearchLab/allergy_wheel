@@ -196,13 +196,13 @@ The public privacy page also supplies the support contact.
 
 | Command | Result |
 | --- | --- |
-| `make store-listings` | Export fourteen text files and a digest record to `artifacts/store-listings`. |
+| `make store-listings` | Export fifteen text files and a digest record to `artifacts/store-listings`. |
 | `make test-store-listings` | Verify exports, text limits, public destinations, and rejection of invalid metadata. |
 | `make verify-store-pages` | Verify the live privacy and support page through Chromium in Docker. |
 
 The exporter checks application names and identifiers against `mobile/app.json`.
 It checks public destinations against the selected Pages resource.
-It applies the Apple name, subtitle, description, and keyword limits.
+It applies the Apple name, subtitle, promotional text, description, and keyword limits.
 It applies the Google title, short description, and full description limits.
 The exported record uses `publicationStatus: not-submitted`.
 
