@@ -35,7 +35,7 @@ function requireText(value, maximum, label) {
 }
 
 requireFields(listing, ['locale', 'name', 'description', 'supportEmail', 'supportUrl', 'privacyUrl', 'marketingUrl', 'reviewNotes', 'apple', 'google'], 'listing');
-requireFields(listing.apple, ['subtitle', 'keywords'], 'apple');
+requireFields(listing.apple, ['subtitle', 'keywords', 'promotionalText'], 'apple');
 requireFields(listing.google, ['shortDescription'], 'google');
 if (listing.locale !== 'en-US') throw new Error('Only the prepared en-US listing is supported.');
 if (listing.name !== application.name) throw new Error('Listing name differs from the mobile app.');
@@ -53,6 +53,7 @@ const files = {
     'apple/en-US/name.txt': name,
     'apple/en-US/subtitle.txt': requireText(listing.apple.subtitle, 30, 'apple.subtitle'),
     'apple/en-US/keywords.txt': requireText(listing.apple.keywords, 100, 'apple.keywords'),
+    'apple/en-US/promotional-text.txt': requireText(listing.apple.promotionalText, 170, 'apple.promotionalText'),
     'apple/en-US/description.txt': description,
     'apple/en-US/review-notes.txt': requireText(listing.reviewNotes, 4000, 'reviewNotes'),
     'apple/en-US/support-url.txt': listing.supportUrl,

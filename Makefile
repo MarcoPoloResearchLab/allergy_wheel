@@ -65,7 +65,7 @@ test-menu: build-test-image
 test-local:
 	bash "$(REPOSITORY_DIRECTORY)/tests/local-commands.sh"
 
-ci: check test-lifecycle-commands test-harness-first-failure test test-layout test-menu test-feedback-layout test-node-forge-security test-dependency-audit test-dependency-installs test-mobile mobile-check test-expo-fingerprint mobile-audit test-pages test-store-listings test-feedback-verifier test-privacy test-native-release test-release-adapter test-native-preparation mobile-native-check test-apple-bundle test-local
+ci: check test-lifecycle-commands test-harness-first-failure test test-layout test-menu test-feedback-layout test-node-forge-security test-dependency-audit test-dependency-installs test-mobile test-mobile-android-build mobile-check test-expo-fingerprint mobile-audit test-pages test-store-listings test-feedback-verifier test-privacy test-native-release test-release-adapter test-native-preparation mobile-native-check test-apple-bundle test-local
 
 .PHONY: test-mobile mobile-dependencies mobile-prepare
 
@@ -105,6 +105,10 @@ mobile-android: mobile-package
 
 mobile-ios: mobile-package
 	bash scripts/build-mobile-ios.sh
+
+.PHONY: test-mobile-android-build
+test-mobile-android-build: build-test-image
+	docker run --rm --init "$(TEST_IMAGE)" node tests/mobile-android-build.mjs
 
 .PHONY: test-pages
 test-pages: build-test-image
