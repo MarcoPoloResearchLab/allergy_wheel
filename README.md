@@ -92,6 +92,7 @@ The selected toolchain supports Android 7.0 and later, and iOS 16.4 and later.
 | `make test-native-preparation` | Verify native configuration and current game source packaging in Docker. |
 | `make test-apple-bundle` | Rebuild the offline game and run the actual native JavaScript bundle phase in Docker. |
 | `make mobile-android` | Build `artifacts/android/allergy-wheel-development.apk`. |
+| `make test-mobile-android-build` | Verify in Docker that the Android build script packages changed game data. |
 | `make mobile-ios` | Build the iOS simulator application under `artifacts/ios`. |
 | `make install-android` | Install the development APK on the selected ADB device. |
 | `make test-ios-simulator` | Install and launch the application in the booted iOS simulator. |
