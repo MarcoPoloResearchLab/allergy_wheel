@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 
-export const FORGE_VERSION = "1.4.5";
+export const FORGE_VERSION = "1.5.0";
 
 /** Verify one explicitly selected installed package through its real RSA public API. */
 export function verifyInstalledForge(installation) {

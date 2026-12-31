@@ -23,8 +23,8 @@
         "resolved": "58.0.7"
       },
       "node-forge": {
-        "declared": "1.4.5",
-        "resolved": "1.4.5"
+        "declared": "1.5.0",
+        "resolved": "1.5.0"
       },
       "react": {
         "declared": "19.3.0",
@@ -59,7 +59,7 @@
     },
     "overrides": {
       "@expo/fingerprint": {
-        "minimatch": "11.0.21"
+        "minimatch": "11.0.28"
       }
     }
   },

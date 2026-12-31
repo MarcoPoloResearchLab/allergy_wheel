@@ -9,25 +9,25 @@
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
+		6163C0E211428FAA7A10E0C3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2264CE13AD4E33B045A4B0EC /* PrivacyInfo.xcprivacy */; };
+		6FDE99D76656B38678C239E7 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19F509D489D24DC9C5DDAFD /* ExpoModulesProvider.swift */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
-		BE0A99CAFB6A687FC476FE9C /* libPods-AllergyWheel.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C796F10619917144307397A9 /* libPods-AllergyWheel.a */; };
-		CB281120B0E53CDA3E833EF3 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6346984496CED60DBAE4980 /* ExpoModulesProvider.swift */; };
-		D1D5AEF80214995F06044B9C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C8C3B2D7E41C4C756EC5B0CF /* PrivacyInfo.xcprivacy */; };
+		D949A777D04A79AC3B25F3BC /* libPods-AllergyWheel.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 12E9ED60C43A791B2F9F05AB /* libPods-AllergyWheel.a */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 		F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748432D0307B40044C1D9 /* SceneDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		12E9ED60C43A791B2F9F05AB /* libPods-AllergyWheel.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-AllergyWheel.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07F961A680F5B00A75B9A /* AllergyWheel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AllergyWheel.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = AllergyWheel/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = AllergyWheel/Info.plist; sourceTree = "<group>"; };
-		6BC73E170F78F1E9013DFE84 /* Pods-AllergyWheel.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AllergyWheel.debug.xcconfig"; path = "Target Support Files/Pods-AllergyWheel/Pods-AllergyWheel.debug.xcconfig"; sourceTree = "<group>"; };
-		A6346984496CED60DBAE4980 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-AllergyWheel/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		2264CE13AD4E33B045A4B0EC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = AllergyWheel/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		34BE9EECCF348806D2F79A49 /* Pods-AllergyWheel.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AllergyWheel.debug.xcconfig"; path = "Target Support Files/Pods-AllergyWheel/Pods-AllergyWheel.debug.xcconfig"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = AllergyWheel/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		C796F10619917144307397A9 /* libPods-AllergyWheel.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-AllergyWheel.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		C8C3B2D7E41C4C756EC5B0CF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = AllergyWheel/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		D9C8386C249F07282E3B0E96 /* Pods-AllergyWheel.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AllergyWheel.release.xcconfig"; path = "Target Support Files/Pods-AllergyWheel/Pods-AllergyWheel.release.xcconfig"; sourceTree = "<group>"; };
+		D19F509D489D24DC9C5DDAFD /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-AllergyWheel/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		EC50D7BF915A4EC3892B989E /* Pods-AllergyWheel.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AllergyWheel.release.xcconfig"; path = "Target Support Files/Pods-AllergyWheel/Pods-AllergyWheel.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = AllergyWheel/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748432D0307B40044C1D9 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = AllergyWheel/SceneDelegate.swift; sourceTree = "<group>"; };
@@ -39,21 +39,13 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BE0A99CAFB6A687FC476FE9C /* libPods-AllergyWheel.a in Frameworks */,
+				D949A777D04A79AC3B25F3BC /* libPods-AllergyWheel.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		096FFAFAEB9B4D499F009234 /* ExpoModulesProviders */ = {
-			isa = PBXGroup;
-			children = (
-				582E200177E722662EDC6735 /* AllergyWheel */,
-			);
-			name = ExpoModulesProviders;
-			sourceTree = "<group>";
-		};
 		13B07FAE1A68108700A75B9A /* AllergyWheel */ = {
 			isa = PBXGroup;
 			children = (
@@ -64,7 +56,15 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				C8C3B2D7E41C4C756EC5B0CF /* PrivacyInfo.xcprivacy */,
+				2264CE13AD4E33B045A4B0EC /* PrivacyInfo.xcprivacy */,
+			);
+			name = AllergyWheel;
+			sourceTree = "<group>";
+		};
+		24A6BA6A85B907F8986CD112 /* AllergyWheel */ = {
+			isa = PBXGroup;
+			children = (
+				D19F509D489D24DC9C5DDAFD /* ExpoModulesProvider.swift */,
 			);
 			name = AllergyWheel;
 			sourceTree = "<group>";
@@ -73,27 +73,17 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				C796F10619917144307397A9 /* libPods-AllergyWheel.a */,
+				12E9ED60C43A791B2F9F05AB /* libPods-AllergyWheel.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		582E200177E722662EDC6735 /* AllergyWheel */ = {
+		6F65A65FE85432BE1173CBE2 /* ExpoModulesProviders */ = {
 			isa = PBXGroup;
 			children = (
-				A6346984496CED60DBAE4980 /* ExpoModulesProvider.swift */,
+				24A6BA6A85B907F8986CD112 /* AllergyWheel */,
 			);
-			name = AllergyWheel;
-			sourceTree = "<group>";
-		};
-		6F138C07EB5403484D998564 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				6BC73E170F78F1E9013DFE84 /* Pods-AllergyWheel.debug.xcconfig */,
-				D9C8386C249F07282E3B0E96 /* Pods-AllergyWheel.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
+			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -110,8 +100,8 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				6F138C07EB5403484D998564 /* Pods */,
-				096FFAFAEB9B4D499F009234 /* ExpoModulesProviders */,
+				A9951569983FEF25F9BB3743 /* Pods */,
+				6F65A65FE85432BE1173CBE2 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -124,6 +114,16 @@
 				13B07F961A680F5B00A75B9A /* AllergyWheel.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A9951569983FEF25F9BB3743 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				34BE9EECCF348806D2F79A49 /* Pods-AllergyWheel.debug.xcconfig */,
+				EC50D7BF915A4EC3892B989E /* Pods-AllergyWheel.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
 			sourceTree = "<group>";
 		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
@@ -143,13 +143,13 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "AllergyWheel" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				6A4C173746664B314A6BED6A /* [Expo] Configure project */,
+				32B953BF61A6D2981D2A73F4 /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				A25853939EB17C92CED2893F /* [CP] Embed Pods Frameworks */,
+				F18E65ADA63C645092CA3AF2 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -199,7 +199,7 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				D1D5AEF80214995F06044B9C /* PrivacyInfo.xcprivacy in Resources */,
+				6163C0E211428FAA7A10E0C3 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -245,7 +245,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		6A4C173746664B314A6BED6A /* [Expo] Configure project */ = {
+		32B953BF61A6D2981D2A73F4 /* [Expo] Configure project */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -307,7 +307,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-AllergyWheel/Pods-AllergyWheel-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		A25853939EB17C92CED2893F /* [CP] Embed Pods Frameworks */ = {
+		F18E65ADA63C645092CA3AF2 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -336,7 +336,7 @@
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
 				F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */,
-				CB281120B0E53CDA3E833EF3 /* ExpoModulesProvider.swift in Sources */,
+				6FDE99D76656B38678C239E7 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -345,7 +345,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6BC73E170F78F1E9013DFE84 /* Pods-AllergyWheel.debug.xcconfig */;
+			baseConfigurationReference = 34BE9EECCF348806D2F79A49 /* Pods-AllergyWheel.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -379,7 +379,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D9C8386C249F07282E3B0E96 /* Pods-AllergyWheel.release.xcconfig */;
+			baseConfigurationReference = EC50D7BF915A4EC3892B989E /* Pods-AllergyWheel.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
