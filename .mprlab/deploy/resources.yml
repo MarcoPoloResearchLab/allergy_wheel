@@ -167,4 +167,5 @@ mprlab_resources:
                     - name: app_publish.mobile.mutate
                       timeouts:
                         request: 2m
+                  replace_changes_in_review: true
                   track: production
